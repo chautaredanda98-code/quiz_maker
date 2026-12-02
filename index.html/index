@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -6,22 +6,17 @@
   <title>Rupesh Loksewa GK Quiz</title>
   <style>
     :root {
-      --bg-gradient-start: #e0f2fe;
-      --bg-gradient-end: #f0f9ff;
+      --bg-sky: #e0f2fe;
+      --bg-sky-soft: #f0f9ff;
       --primary-sky: #0284c7;
       --primary-sky-dark: #0369a1;
-      --primary-sky-light: #bae6fd;
+      --sky-border: #bae6fd;
       --accent-sky: #38bdf8;
+      --nepal-crimson: #dc143c;
+      --nepal-blue: #003893;
       --card-bg: #ffffff;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --border-color: #cbd5e1;
-      --correct-bg: #dcfce7;
-      --correct-border: #16a34a;
-      --correct-text: #15803d;
-      --wrong-bg: #fee2e2;
-      --wrong-border: #dc2626;
-      --wrong-text: #b91c1c;
     }
 
     * {
@@ -32,32 +27,35 @@
     }
 
     body {
-      background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      background: linear-gradient(135deg, var(--bg-sky), var(--bg-sky-soft));
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Header & Logo */
+    /* ================= HEADER & NAVBAR ================= */
     header {
       background-color: var(--card-bg);
-      border-bottom: 2px solid var(--primary-sky-light);
-      padding: 1rem 1.5rem;
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.08);
+      border-bottom: 2px solid var(--sky-border);
+      box-shadow: 0 2px 12px rgba(2, 132, 199, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    .header-container {
-      max-width: 850px;
+    .navbar {
+      max-width: 1150px;
       margin: 0 auto;
+      padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 1rem;
     }
 
-    .brand {
+    /* Logo */
+    .logo-link {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -65,239 +63,211 @@
     }
 
     .logo-svg {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
     }
 
-    .brand-text h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title .top-name {
+      font-size: 0.85rem;
+      font-weight: 800;
       color: var(--primary-sky-dark);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-title .main-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--nepal-crimson);
       letter-spacing: -0.3px;
     }
 
-    .brand-text span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: block;
+    .brand-title .main-name span {
+      color: var(--primary-sky);
     }
 
-    .badge {
-      background-color: var(--bg-gradient-start);
-      color: var(--primary-sky-dark);
-      border: 1px solid var(--accent-sky);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    /* Main Container */
-    main {
-      flex: 1;
-      max-width: 850px;
-      width: 100%;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-
-    .quiz-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
-      border: 1px solid var(--primary-sky-light);
-    }
-
-    /* Top Status Bar */
-    .quiz-meta {
+    /* Desktop Navigation Links */
+    .nav-links {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--primary-sky-dark);
+      gap: 0.6rem;
     }
 
-    .progress-bar-bg {
-      width: 100%;
-      height: 8px;
-      background-color: var(--bg-gradient-start);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 1.75rem;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent-sky), var(--primary-sky));
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    /* Question & Options */
-    .question-text {
-      font-size: 1.25rem;
-      font-weight: 600;
-      line-height: 1.5;
-      margin-bottom: 1.5rem;
+    .nav-btn {
+      text-decoration: none;
       color: var(--text-main);
-    }
-
-    .options-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      padding: 1rem 1.25rem;
-      font-size: 1rem;
-      background-color: #f8fafc;
-      border: 2px solid var(--border-color);
-      border-radius: 10px;
-      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
       transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--text-main);
     }
 
-    .option-btn:hover:not(:disabled) {
-      background-color: var(--bg-gradient-end);
-      border-color: var(--accent-sky);
-      transform: translateY(-1px);
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
-
-    .option-prefix {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--primary-sky-light);
+    .nav-btn:hover {
+      background-color: var(--bg-sky);
       color: var(--primary-sky-dark);
-      font-weight: 700;
-      font-size: 0.85rem;
-      flex-shrink: 0;
     }
 
-    .option-btn.correct {
-      background-color: var(--correct-bg);
-      border-color: var(--correct-border);
-      color: var(--correct-text);
-      font-weight: 600;
+    .nav-btn.active {
+      background-color: var(--bg-sky);
+      color: var(--primary-sky-dark);
+      border: 1px solid var(--sky-border);
     }
 
-    .option-btn.correct .option-prefix {
-      background-color: var(--correct-border);
-      color: #ffffff;
-    }
-
-    .option-btn.wrong {
-      background-color: var(--wrong-bg);
-      border-color: var(--wrong-border);
-      color: var(--wrong-text);
-    }
-
-    .option-btn.wrong .option-prefix {
-      background-color: var(--wrong-border);
-      color: #ffffff;
-    }
-
-    /* Explanation Box */
-    .feedback-box {
-      margin-top: 1.25rem;
-      padding: 1rem;
-      border-radius: 10px;
-      background-color: var(--bg-gradient-end);
-      border-left: 4px solid var(--primary-sky);
-      font-size: 0.95rem;
-      color: var(--text-main);
-      display: none;
-    }
-
-    /* Controls */
-    .controls {
-      margin-top: 1.75rem;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .btn-primary {
+    .btn-login {
+      text-decoration: none;
       background-color: var(--primary-sky);
       color: #ffffff;
-      border: none;
-      padding: 0.8rem 1.75rem;
-      font-size: 1rem;
       font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0.55rem 1.35rem;
+      border-radius: 8px;
       transition: background-color 0.2s ease;
     }
 
-    .btn-primary:hover {
+    .btn-login:hover {
       background-color: var(--primary-sky-dark);
     }
 
-    .btn-primary:disabled {
-      background-color: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    /* Result Screen */
-    .result-screen {
-      text-align: center;
-      padding: 1.5rem 0;
-      display: none;
-    }
-
-    .score-circle {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: var(--bg-gradient-start);
-      border: 4px solid var(--primary-sky);
+    /* ================= MAIN HERO / BUTTON HUB ================= */
+    main {
+      flex: 1;
+      max-width: 1150px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1.25rem;
-      color: var(--primary-sky-dark);
     }
 
-    .score-circle strong {
+    .home-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--sky-border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.1);
+    }
+
+    .center-logo {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 1rem;
+    }
+
+    .home-panel h1 {
       font-size: 2rem;
-      line-height: 1.1;
+      font-weight: 800;
+      color: var(--primary-sky-dark);
+      margin-bottom: 0.4rem;
     }
 
-    .score-circle span {
-      font-size: 0.85rem;
-      font-weight: 600;
+    .home-panel p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 2.25rem;
     }
 
-    .result-screen h2 {
-      font-size: 1.6rem;
-      margin-bottom: 0.5rem;
+    /* Action Buttons Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .portal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      padding: 1.15rem 1.5rem;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      border: 2px solid var(--sky-border);
+      background-color: var(--bg-sky-soft);
       color: var(--primary-sky-dark);
     }
 
-    .result-screen p {
-      color: var(--text-muted);
-      margin-bottom: 1.75rem;
+    .portal-btn:hover {
+      background-color: var(--primary-sky);
+      border-color: var(--primary-sky);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
     }
 
-    /* Footer */
+    .portal-btn.primary-action {
+      background-color: var(--primary-sky);
+      border-color: var(--primary-sky);
+      color: #ffffff;
+    }
+
+    .portal-btn.primary-action:hover {
+      background-color: var(--primary-sky-dark);
+      border-color: var(--primary-sky-dark);
+    }
+
+    .portal-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* ================= MOBILE BOTTOM BAR (Like Screenshot) ================= */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--card-bg);
+      border-top: 2px solid var(--sky-border);
+      padding: 0.5rem 0.25rem;
+      justify-content: space-around;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(2, 132, 199, 0.08);
+    }
+
+    .mobile-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .mobile-tab.active,
+    .mobile-tab:hover {
+      color: var(--primary-sky);
+    }
+
+    .mobile-tab svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* ================= FOOTER ================= */
     footer {
       text-align: center;
       padding: 1.25rem;
@@ -305,256 +275,156 @@
       color: var(--text-muted);
     }
 
-    @media (max-width: 600px) {
-      .quiz-card {
-        padding: 1.35rem;
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
       }
-      .question-text {
-        font-size: 1.1rem;
+
+      .mobile-bottom-nav {
+        display: flex;
+      }
+
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .home-panel {
+        padding: 2rem 1.25rem;
+      }
+
+      .home-panel h1 {
+        font-size: 1.55rem;
+      }
+
+      footer {
+        padding-bottom: 4.75rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER WITH CUSTOM LOGO -->
+  <!-- TOP NAVIGATION BAR -->
   <header>
-    <div class="header-container">
-      <div class="brand">
-        <!-- Custom SVG Logo -->
+    <nav class="navbar">
+      <!-- Brand Logo -->
+      <a href="index.html" class="logo-link">
         <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" rx="16" fill="#0284C7"/>
-          <circle cx="32" cy="32" r="24" stroke="#BAE6FD" stroke-width="2.5" stroke-dasharray="4 3"/>
-          <path d="M22 44V20H33C37.4183 20 41 23.134 41 27C41 30.15 38.62 32.81 35.35 33.7L42 44H36.2L30.3 34.4H27V44H22ZM27 30.2H32.5C34.7 30.2 36.2 28.9 36.2 27C36.2 25.1 34.7 23.8 32.5 23.8H27V30.2Z" fill="#FFFFFF"/>
-          <circle cx="48" cy="16" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+          <!-- Nepal-inspired pennant badge in Sky & Crimson -->
+          <path d="M12 8H48L34 26H52L12 56V8Z" fill="#DC143C" stroke="#003893" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="24" cy="20" r="4" fill="#FFFFFF"/>
+          <rect x="20" y="32" width="12" height="9" rx="1.5" fill="#FFFFFF"/>
+          <line x1="26" y1="32" x2="26" y2="41" stroke="#0284C7" stroke-width="1.5"/>
         </svg>
-        <div class="brand-text">
-          <h1>Rupesh Loksewa GK Quiz</h1>
-          <span>General Knowledge &amp; Exam Practice Portal</span>
+        <div class="brand-title">
+          <span class="top-name">Rupesh Loksewa</span>
+          <span class="main-name">GK <span>QUIZ?</span></span>
         </div>
+      </a>
+
+      <!-- Desktop Menu Buttons (Update href="..." when you create the HTML files) -->
+      <div class="nav-links">
+        <a href="index.html" class="nav-btn active">Home</a>
+        <a href="daily-quiz.html" class="nav-btn">Daily Quiz</a>
+        <a href="study-material.html" class="nav-btn">Study Material</a>
+        <a href="leaderboard.html" class="nav-btn">Leaderboard</a>
+        <a href="practice.html" class="nav-btn">Practice</a>
       </div>
-      <div class="badge">Practice Set #1</div>
-    </div>
+
+      <!-- Login Button -->
+      <a href="login.html" class="btn-login">Login</a>
+    </nav>
   </header>
 
-  <!-- MAIN QUIZ AREA -->
+  <!-- MAIN CLEAN HOME VIEW (ONLY LOGO & ACTION BUTTONS) -->
   <main>
-    <div class="quiz-card">
-      
-      <!-- Active Quiz Container -->
-      <div id="quiz-container">
-        <div class="quiz-meta">
-          <span id="question-counter">Question 1 of 5</span>
-          <span id="score-tracker">Score: 0</span>
-        </div>
+    <section class="home-panel">
+      <!-- Center Emblem -->
+      <svg class="center-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="18" fill="#E0F2FE"/>
+        <path d="M16 10H48L35 26H51L16 54V10Z" fill="#DC143C" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="26" cy="20" r="3.5" fill="#FFFFFF"/>
+        <rect x="22" y="31" width="11" height="8" rx="1.5" fill="#FFFFFF"/>
+      </svg>
 
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progress-bar"></div>
-        </div>
+      <h1>Rupesh Loksewa GK Quiz</h1>
+      <p>Select a section below to begin</p>
 
-        <div class="question-text" id="question-text">Loading question...</div>
+      <!-- Main Portal Buttons (Link each button to your future HTML files) -->
+      <div class="action-grid">
+        <a href="daily-quiz.html" class="portal-btn primary-action">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+          </svg>
+          Daily Quiz
+        </a>
 
-        <div class="options-grid" id="options-container"></div>
+        <a href="practice.html" class="portal-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Practice Mode
+        </a>
 
-        <div class="feedback-box" id="feedback-box"></div>
+        <a href="study-material.html" class="portal-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Study Material
+        </a>
 
-        <div class="controls">
-          <button class="btn-primary" id="next-btn" disabled>Next Question &rarr;</button>
-        </div>
+        <a href="leaderboard.html" class="portal-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Leaderboard
+        </a>
       </div>
-
-      <!-- Result Container -->
-      <div class="result-screen" id="result-screen">
-        <div class="score-circle">
-          <strong id="final-score">0/5</strong>
-          <span>SCORE</span>
-        </div>
-        <h2 id="result-title">Quiz Completed!</h2>
-        <p id="result-message">Keep practicing regularly to boost your Loksewa preparation.</p>
-        <button class="btn-primary" id="restart-btn">Restart Quiz</button>
-      </div>
-
-    </div>
+    </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-tab active">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="leaderboard.html" class="mobile-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="13" width="4" height="7"/>
+        <rect x="10" y="7" width="4" height="13"/>
+        <rect x="16" y="10" width="4" height="10"/>
+      </svg>
+      <span>Leaderboard</span>
+    </a>
+    <a href="daily-quiz.html" class="mobile-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>Quiz</span>
+    </a>
+    <a href="login.html" class="mobile-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
   <footer>
-    &copy; 2026 Rupesh Loksewa GK Quiz. Built for Practice &amp; Learning.
+    &copy; 2026 Rupesh Loksewa GK Quiz
   </footer>
 
-  <!-- QUIZ DATA & LOGIC (EDIT QUESTIONS HERE) -->
-  <script>
-    // ==========================================
-    // EDIT YOUR QUESTIONS IN THIS ARRAY BELOW
-    // ==========================================
-    const quizData = [
-      {
-        question: "नेपालको संविधान २०७२ कहिले जारी भएको हो? (When was the Constitution of Nepal 2072 promulgated?)",
-        options: [
-          "वि.सं. २०७२ असोज १",
-          "वि.सं. २०७२ असोज ३",
-          "वि.सं. २०७२ जेठ १५",
-          "वि.सं. २०७२ वैशाख १२"
-        ],
-        correctIndex: 1,
-        explanation: "नेपालको संविधान २०७२ वि.सं. २०७२ साल असोज ३ गते संविधानसभाबाट जारी भएको हो।"
-      },
-      {
-        question: "विश्वको सबैभन्दा अग्लो स्थानमा रहेको ताल कुन हो? (Which is the highest-altitude lake in the world?)",
-        options: [
-          "रारा ताल (Rara Lake)",
-          "फोक्सुण्डो ताल (Phoksundo Lake)",
-          "तिलिचो ताल (Tilicho Lake)",
-          "गोसाइँकुण्ड (Gosaikunda)"
-        ],
-        correctIndex: 2,
-        explanation: "मनाङ जिल्लामा अवस्थित तिलिचो ताल (४,९१९ मिटर) विश्वको सबैभन्दा अग्लो स्थानमा रहेको ताल मानिन्छ।"
-      },
-      {
-        question: "नेपालमा कतिवटा स्थानीय तह (Local Levels) रहेका छन्?",
-        options: [
-          "७५३",
-          "७७",
-          "७५०",
-          "७६०"
-        ],
-        correctIndex: 0,
-        explanation: "नेपालमा ६ महानगरपालिका, ११ उपमहानगरपालिका, २७६ नगरपालिका र ४६० गाउँपालिका गरी जम्मा ७५३ स्थानीय तह छन्।"
-      },
-      {
-        question: "सार्क (SAARC) को स्थापना कहिले भएको हो?",
-        options: [
-          "सन् १९८५ डिसेम्बर ८",
-          "सन् १९८६ डिसेम्बर ८",
-          "सन् १९८४ जनवरी १०",
-          "सन् १९८७ नोभेम्बर २"
-        ],
-        correctIndex: 0,
-        explanation: "सार्कको स्थापना सन् १९८५ डिसेम्बर ८ मा बंगलादेशको ढाकामा भएको हो।"
-      },
-      {
-        question: "गौतम बुद्धको जन्मस्थल लुम्बिनी कुन जिल्लामा पर्दछ?",
-        options: [
-          "कपिलवस्तु",
-          "नवलपरासी",
-          "रुपन्देही",
-          "पाल्पा"
-        ],
-        correctIndex: 2,
-        explanation: "गौतम बुद्धको जन्मस्थल लुम्बिनी नेपालको लुम्बिनी प्रदेश अन्तर्गत रुपन्देही जिल्लामा पर्दछ।"
-      }
-    ];
-
-    // ==========================================
-    // QUIZ ENGINE (NO NEED TO EDIT BELOW)
-    // ==========================================
-    let currentQuestion = 0;
-    let score = 0;
-    const optionLetters = ["A", "B", "C", "D"];
-
-    const questionTextEl = document.getElementById("question-text");
-    const optionsContainerEl = document.getElementById("options-container");
-    const questionCounterEl = document.getElementById("question-counter");
-    const scoreTrackerEl = document.getElementById("score-tracker");
-    const progressBarEl = document.getElementById("progress-bar");
-    const feedbackBoxEl = document.getElementById("feedback-box");
-    const nextBtn = document.getElementById("next-btn");
-    const quizContainerEl = document.getElementById("quiz-container");
-    const resultScreenEl = document.getElementById("result-screen");
-    const finalScoreEl = document.getElementById("final-score");
-    const resultTitleEl = document.getElementById("result-title");
-    const resultMessageEl = document.getElementById("result-message");
-    const restartBtn = document.getElementById("restart-btn");
-
-    function loadQuestion() {
-      const current = quizData[currentQuestion];
-      questionCounterEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
-      scoreTrackerEl.textContent = `Score: ${score}`;
-      progressBarEl.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
-
-      questionTextEl.textContent = current.question;
-      optionsContainerEl.innerHTML = "";
-      feedbackBoxEl.style.display = "none";
-      nextBtn.disabled = true;
-
-      current.options.forEach((optionText, index) => {
-        const button = document.createElement("button");
-        button.className = "option-btn";
-        button.innerHTML = `<span class="option-prefix">${optionLetters[index]}</span><span>${optionText}</span>`;
-        button.addEventListener("click", () => selectAnswer(index, button));
-        optionsContainerEl.appendChild(button);
-      });
-    }
-
-    function selectAnswer(selectedIndex, selectedButton) {
-      const current = quizData[currentQuestion];
-      const allButtons = optionsContainerEl.querySelectorAll(".option-btn");
-
-      allButtons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === current.correctIndex) {
-          btn.classList.add("correct");
-        }
-      });
-
-      if (selectedIndex === current.correctIndex) {
-        score++;
-        scoreTrackerEl.textContent = `Score: ${score}`;
-      } else {
-        selectedButton.classList.add("wrong");
-      }
-
-      if (current.explanation) {
-        feedbackBoxEl.innerHTML = `<strong>Note:</strong> ${current.explanation}`;
-        feedbackBoxEl.style.display = "block";
-      }
-
-      nextBtn.disabled = false;
-      if (currentQuestion === quizData.length - 1) {
-        nextBtn.textContent = "Finish Quiz";
-      } else {
-        nextBtn.innerHTML = "Next Question &rarr;";
-      }
-    }
-
-    function showResults() {
-      quizContainerEl.style.display = "none";
-      resultScreenEl.style.display = "block";
-      finalScoreEl.textContent = `${score}/${quizData.length}`;
-
-      const percentage = (score / quizData.length) * 100;
-      if (percentage === 100) {
-        resultTitleEl.textContent = "Excellent! Perfect Score!";
-        resultMessageEl.textContent = "Outstanding preparation! You answered every question correctly.";
-      } else if (percentage >= 60) {
-        resultTitleEl.textContent = "Great Job!";
-        resultMessageEl.textContent = "Solid performance. Keep practicing to reach 100%.";
-      } else {
-        resultTitleEl.textContent = "Keep Practicing!";
-        resultMessageEl.textContent = "Review the notes and try again to improve your score.";
-      }
-    }
-
-    nextBtn.addEventListener("click", () => {
-      currentQuestion++;
-      if (currentQuestion < quizData.length) {
-        loadQuestion();
-      } else {
-        progressBarEl.style.width = "100%";
-        showResults();
-      }
-    });
-
-    restartBtn.addEventListener("click", () => {
-      currentQuestion = 0;
-      score = 0;
-      resultScreenEl.style.display = "none";
-      quizContainerEl.style.display = "block";
-      loadQuestion();
-    });
-
-    // Start the quiz
-    loadQuestion();
-  </script>
 </body>
 </html>
