@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rupesh Loksewa GK Quiz</title>
+  <style>
+    :root {
+      --bg-gradient-start: #e0f2fe;
+      --bg-gradient-end: #f0f9ff;
+      --primary-sky: #0284c7;
+      --primary-sky-dark: #0369a1;
+      --primary-sky-light: #bae6fd;
+      --accent-sky: #38bdf8;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #15803d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Logo */
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 2px solid var(--primary-sky-light);
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.08);
+    }
+
+    .header-container {
+      max-width: 850px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-svg {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-sky-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-text span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .badge {
+      background-color: var(--bg-gradient-start);
+      color: var(--primary-sky-dark);
+      border: 1px solid var(--accent-sky);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 850px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
+      border: 1px solid var(--primary-sky-light);
+    }
+
+    /* Top Status Bar */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary-sky-dark);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-gradient-start);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-sky), var(--primary-sky));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Question & Options */
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.25rem;
+      font-size: 1rem;
+      background-color: #f8fafc;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-main);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--bg-gradient-end);
+      border-color: var(--accent-sky);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-prefix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--primary-sky-light);
+      color: var(--primary-sky-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-prefix {
+      background-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.wrong .option-prefix {
+      background-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    /* Explanation Box */
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background-color: var(--bg-gradient-end);
+      border-left: 4px solid var(--primary-sky);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      display: none;
+    }
+
+    /* Controls */
+    .controls {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-sky);
+      color: #ffffff;
+      border: none;
+      padding: 0.8rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-sky-dark);
+    }
+
+    .btn-primary:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Result Screen */
+    .result-screen {
+      text-align: center;
+      padding: 1.5rem 0;
+      display: none;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--bg-gradient-start);
+      border: 4px solid var(--primary-sky);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      color: var(--primary-sky-dark);
+    }
+
+    .score-circle strong {
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    .score-circle span {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .result-screen h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-sky-dark);
+    }
+
+    .result-screen p {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .quiz-card {
+        padding: 1.35rem;
+      }
+      .question-text {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER WITH CUSTOM LOGO -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <!-- Custom SVG Logo -->
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="16" fill="#0284C7"/>
+          <circle cx="32" cy="32" r="24" stroke="#BAE6FD" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <path d="M22 44V20H33C37.4183 20 41 23.134 41 27C41 30.15 38.62 32.81 35.35 33.7L42 44H36.2L30.3 34.4H27V44H22ZM27 30.2H32.5C34.7 30.2 36.2 28.9 36.2 27C36.2 25.1 34.7 23.8 32.5 23.8H27V30.2Z" fill="#FFFFFF"/>
+          <circle cx="48" cy="16" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Rupesh Loksewa GK Quiz</h1>
+          <span>General Knowledge &amp; Exam Practice Portal</span>
+        </div>
+      </div>
+      <div class="badge">Practice Set #1</div>
+    </div>
+  </header>
+
+  <!-- MAIN QUIZ AREA -->
+  <main>
+    <div class="quiz-card">
+      
+      <!-- Active Quiz Container -->
+      <div id="quiz-container">
+        <div class="quiz-meta">
+          <span id="question-counter">Question 1 of 5</span>
+          <span id="score-tracker">Score: 0</span>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+
+        <div class="question-text" id="question-text">Loading question...</div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <div class="feedback-box" id="feedback-box"></div>
+
+        <div class="controls">
+          <button class="btn-primary" id="next-btn" disabled>Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Result Container -->
+      <div class="result-screen" id="result-screen">
+        <div class="score-circle">
+          <strong id="final-score">0/5</strong>
+          <span>SCORE</span>
+        </div>
+        <h2 id="result-title">Quiz Completed!</h2>
+        <p id="result-message">Keep practicing regularly to boost your Loksewa preparation.</p>
+        <button class="btn-primary" id="restart-btn">Restart Quiz</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 Rupesh Loksewa GK Quiz. Built for Practice &amp; Learning.
+  </footer>
+
+  <!-- QUIZ DATA & LOGIC (EDIT QUESTIONS HERE) -->
+  <script>
+    // ==========================================
+    // EDIT YOUR QUESTIONS IN THIS ARRAY BELOW
+    // ==========================================
+    const quizData = [
+      {
+        question: "नेपालको संविधान २०७२ कहिले जारी भएको हो? (When was the Constitution of Nepal 2072 promulgated?)",
+        options: [
+          "वि.सं. २०७२ असोज १",
+          "वि.सं. २०७२ असोज ३",
+          "वि.सं. २०७२ जेठ १५",
+          "वि.सं. २०७२ वैशाख १२"
+        ],
+        correctIndex: 1,
+        explanation: "नेपालको संविधान २०७२ वि.सं. २०७२ साल असोज ३ गते संविधानसभाबाट जारी भएको हो।"
+      },
+      {
+        question: "विश्वको सबैभन्दा अग्लो स्थानमा रहेको ताल कुन हो? (Which is the highest-altitude lake in the world?)",
+        options: [
+          "रारा ताल (Rara Lake)",
+          "फोक्सुण्डो ताल (Phoksundo Lake)",
+          "तिलिचो ताल (Tilicho Lake)",
+          "गोसाइँकुण्ड (Gosaikunda)"
+        ],
+        correctIndex: 2,
+        explanation: "मनाङ जिल्लामा अवस्थित तिलिचो ताल (४,९१९ मिटर) विश्वको सबैभन्दा अग्लो स्थानमा रहेको ताल मानिन्छ।"
+      },
+      {
+        question: "नेपालमा कतिवटा स्थानीय तह (Local Levels) रहेका छन्?",
+        options: [
+          "७५३",
+          "७७",
+          "७५०",
+          "७६०"
+        ],
+        correctIndex: 0,
+        explanation: "नेपालमा ६ महानगरपालिका, ११ उपमहानगरपालिका, २७६ नगरपालिका र ४६० गाउँपालिका गरी जम्मा ७५३ स्थानीय तह छन्।"
+      },
+      {
+        question: "सार्क (SAARC) को स्थापना कहिले भएको हो?",
+        options: [
+          "सन् १९८५ डिसेम्बर ८",
+          "सन् १९८६ डिसेम्बर ८",
+          "सन् १९८४ जनवरी १०",
+          "सन् १९८७ नोभेम्बर २"
+        ],
+        correctIndex: 0,
+        explanation: "सार्कको स्थापना सन् १९८५ डिसेम्बर ८ मा बंगलादेशको ढाकामा भएको हो।"
+      },
+      {
+        question: "गौतम बुद्धको जन्मस्थल लुम्बिनी कुन जिल्लामा पर्दछ?",
+        options: [
+          "कपिलवस्तु",
+          "नवलपरासी",
+          "रुपन्देही",
+          "पाल्पा"
+        ],
+        correctIndex: 2,
+        explanation: "गौतम बुद्धको जन्मस्थल लुम्बिनी नेपालको लुम्बिनी प्रदेश अन्तर्गत रुपन्देही जिल्लामा पर्दछ।"
+      }
+    ];
+
+    // ==========================================
+    // QUIZ ENGINE (NO NEED TO EDIT BELOW)
+    // ==========================================
+    let currentQuestion = 0;
+    let score = 0;
+    const optionLetters = ["A", "B", "C", "D"];
+
+    const questionTextEl = document.getElementById("question-text");
+    const optionsContainerEl = document.getElementById("options-container");
+    const questionCounterEl = document.getElementById("question-counter");
+    const scoreTrackerEl = document.getElementById("score-tracker");
+    const progressBarEl = document.getElementById("progress-bar");
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const nextBtn = document.getElementById("next-btn");
+    const quizContainerEl = document.getElementById("quiz-container");
+    const resultScreenEl = document.getElementById("result-screen");
+    const finalScoreEl = document.getElementById("final-score");
+    const resultTitleEl = document.getElementById("result-title");
+    const resultMessageEl = document.getElementById("result-message");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function loadQuestion() {
+      const current = quizData[currentQuestion];
+      questionCounterEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+      scoreTrackerEl.textContent = `Score: ${score}`;
+      progressBarEl.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+
+      questionTextEl.textContent = current.question;
+      optionsContainerEl.innerHTML = "";
+      feedbackBoxEl.style.display = "none";
+      nextBtn.disabled = true;
+
+      current.options.forEach((optionText, index) => {
+        const button = document.createElement("button");
+        button.className = "option-btn";
+        button.innerHTML = `<span class="option-prefix">${optionLetters[index]}</span><span>${optionText}</span>`;
+        button.addEventListener("click", () => selectAnswer(index, button));
+        optionsContainerEl.appendChild(button);
+      });
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+      const current = quizData[currentQuestion];
+      const allButtons = optionsContainerEl.querySelectorAll(".option-btn");
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === current.correctIndex) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === current.correctIndex) {
+        score++;
+        scoreTrackerEl.textContent = `Score: ${score}`;
+      } else {
+        selectedButton.classList.add("wrong");
+      }
+
+      if (current.explanation) {
+        feedbackBoxEl.innerHTML = `<strong>Note:</strong> ${current.explanation}`;
+        feedbackBoxEl.style.display = "block";
+      }
+
+      nextBtn.disabled = false;
+      if (currentQuestion === quizData.length - 1) {
+        nextBtn.textContent = "Finish Quiz";
+      } else {
+        nextBtn.innerHTML = "Next Question &rarr;";
+      }
+    }
+
+    function showResults() {
+      quizContainerEl.style.display = "none";
+      resultScreenEl.style.display = "block";
+      finalScoreEl.textContent = `${score}/${quizData.length}`;
+
+      const percentage = (score / quizData.length) * 100;
+      if (percentage === 100) {
+        resultTitleEl.textContent = "Excellent! Perfect Score!";
+        resultMessageEl.textContent = "Outstanding preparation! You answered every question correctly.";
+      } else if (percentage >= 60) {
+        resultTitleEl.textContent = "Great Job!";
+        resultMessageEl.textContent = "Solid performance. Keep practicing to reach 100%.";
+      } else {
+        resultTitleEl.textContent = "Keep Practicing!";
+        resultMessageEl.textContent = "Review the notes and try again to improve your score.";
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        progressBarEl.style.width = "100%";
+        showResults();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      resultScreenEl.style.display = "none";
+      quizContainerEl.style.display = "block";
+      loadQuestion();
+    });
+
+    // Start the quiz
+    loadQuestion();
+  </script>
+</body>
+</html>
