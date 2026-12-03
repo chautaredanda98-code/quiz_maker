@@ -143,6 +143,12 @@
       border: 1px solid var(--sky-border);
     }
 
+    .badge-count.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
     /* Mode Tabs */
     .mode-tabs {
       display: flex;
@@ -285,11 +291,25 @@
     }
 
     /* Parsed Question Cards */
+    .preview-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg-sky-soft);
+      border: 1px solid var(--sky-border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-sky-dark);
+    }
+
     .preview-list {
       display: flex;
       flex-direction: column;
       gap: 1.1rem;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
     }
 
     .q-card {
@@ -379,10 +399,10 @@
       outline: none;
     }
 
-    /* Floating Top Status Banner so alerts are always visible */
+    /* Floating Top Toast Notification */
     .status-msg {
       position: fixed;
-      top: 76px;
+      top: 74px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 9999;
@@ -391,7 +411,7 @@
       padding: 1rem 1.4rem;
       border-radius: 12px;
       font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
       display: none;
       text-align: center;
     }
@@ -442,7 +462,8 @@
     </nav>
   </header>
 
-  <div id="statusMsg" class="status-msg"></div>
+  <!-- Always-visible floating toast alert -->
+  <div id="statusMsg" class="status-msg" role="alert"></div>
 
   <main>
     <section class="panel">
@@ -484,7 +505,7 @@
       <!-- ================= BULK COPY-PASTE SECTION ================= -->
       <div id="bulkSection">
         <div class="helper-box">
-          <strong>How to use Bulk Paste:</strong> Copy & paste multiple questions below. It supports Nepali (<code>क)</code>, <code>१.</code>, <code>अ)</code>) and English (<code>A)</code>, <code>a.</code>, <code>1.</code>) formats. If you put <code>*</code> or <code>Ans:</code> it auto-ticks, or you can simply <strong>click/tick the correct radio button</strong> in the preview below!
+          <strong>How to use Bulk Paste:</strong> Copy & paste multiple questions below. Supports Nepali (<code>क)</code>, <code>१.</code>, <code>अ)</code>) and English (<code>A)</code>, <code>a.</code>, <code>1.</code>) formats. Add <code>*</code> or <code>Ans:</code> to auto-tick, or simply <strong>click the correct option</strong> in the preview cards below!
         </div>
 
         <div class="form-group">
@@ -514,6 +535,10 @@ D) 8846 m"></textarea>
 
         <!-- Extracted Preview List -->
         <div id="previewContainer" class="hidden">
+          <div class="preview-toolbar">
+            <span id="previewSummary">0 Questions Ready</span>
+            <span id="missingSummary" style="color: var(--danger-red);"></span>
+          </div>
           <div class="preview-list" id="previewList"></div>
           <div style="margin-top: 1.5rem;">
             <button type="button" class="btn btn-success" id="uploadBulkBtn">
@@ -532,19 +557,19 @@ D) 8846 m"></textarea>
 
         <label>Options (Tick the circle next to the correct answer)</label>
         <div class="options-grid" style="margin-bottom: 1.25rem;">
-          <label class="opt-item" id="sOptBox0" data-idx="0">
+          <label class="opt-item" id="sOptBox0">
             <input type="radio" name="singleCorrect" value="0" />
             <input type="text" id="singleOpt0" placeholder="Option 1 (क / A)" />
           </label>
-          <label class="opt-item" id="sOptBox1" data-idx="1">
+          <label class="opt-item" id="sOptBox1">
             <input type="radio" name="singleCorrect" value="1" />
             <input type="text" id="singleOpt1" placeholder="Option 2 (ख / B)" />
           </label>
-          <label class="opt-item" id="sOptBox2" data-idx="2">
+          <label class="opt-item" id="sOptBox2">
             <input type="radio" name="singleCorrect" value="2" />
             <input type="text" id="singleOpt2" placeholder="Option 3 (ग / C)" />
           </label>
-          <label class="opt-item" id="sOptBox3" data-idx="3">
+          <label class="opt-item" id="sOptBox3">
             <input type="radio" name="singleCorrect" value="3" />
             <input type="text" id="singleOpt3" placeholder="Option 4 (घ / D)" />
           </label>
@@ -565,7 +590,7 @@ D) 8846 m"></textarea>
       doc,
       addDoc,
       writeBatch,
-      getCountFromServer,
+      getDocs,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -584,7 +609,7 @@ D) 8846 m"></textarea>
     const questionsRef = collection(db, "questions");
 
     let parsedQuestions = [];
-    let statusTimer = null;
+    let toastTimer = null;
 
     function showStatus(msg, isError = false) {
       if (isError) console.error(msg);
@@ -594,22 +619,23 @@ D) 8846 m"></textarea>
       el.textContent = msg;
       el.className = "status-msg " + (isError ? "error" : "success");
 
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(() => {
-        el.style.display = "none";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         el.className = "status-msg";
       }, 6500);
     }
 
-    // Update live count of questions in Firestore
+    // Live count using getDocs (more reliable across all Firestore versions than aggregation queries)
     async function refreshCount() {
       const badge = document.getElementById("totalDbCount");
       try {
-        const snapshot = await getCountFromServer(questionsRef);
-        badge.textContent = `Total Questions in DB: ${snapshot.data().count}`;
+        const snapshot = await getDocs(questionsRef);
+        badge.classList.remove("error");
+        badge.textContent = `Total Questions in DB: ${snapshot.size}`;
       } catch (err) {
-        console.error("Firestore connection/count error:", err);
-        badge.textContent = `⚠️ DB Read Blocked (${err.code || "check rules"})`;
+        console.error("Firestore read error:", err);
+        badge.classList.add("error");
+        badge.textContent = `⚠️ DB Blocked (${err.code || "check rules"})`;
       }
     }
     refreshCount();
@@ -702,7 +728,7 @@ D) 8846 m"></textarea>
         showStatus("✅ Question saved to Firebase successfully!");
         refreshCount();
       } catch (err) {
-        showStatus(`❌ Firebase Error (${err.code}): ${err.message} — Update your Firestore Rules!`, true);
+        showStatus(`❌ Firebase Error (${err.code}): ${err.message} — Check Firestore Rules!`, true);
       } finally {
         btn.disabled = false;
         btn.textContent = "☁️ Save Question to Firebase";
@@ -779,8 +805,16 @@ D) 8846 m"></textarea>
         return;
       }
 
-      showStatus(`✅ Extracted ${parsedQuestions.length} questions. Tick any missing answers and click Upload.`);
+      showStatus(`✅ Extracted ${parsedQuestions.length} questions!`);
       renderPreview();
+    }
+
+    function updateSummaryBar() {
+      const missingCount = parsedQuestions.filter(q => q.answer === -1).length;
+      document.getElementById("previewSummary").textContent =
+        `Total Extracted: ${parsedQuestions.length} Questions`;
+      document.getElementById("missingSummary").textContent =
+        missingCount > 0 ? `⚠️ ${missingCount} missing correct answer` : "✅ All answers ticked!";
     }
 
     function renderPreview() {
@@ -794,6 +828,7 @@ D) 8846 m"></textarea>
       }
 
       container.classList.remove("hidden");
+      updateSummaryBar();
 
       parsedQuestions.forEach((item, qIdx) => {
         const card = document.createElement("div");
@@ -826,7 +861,6 @@ D) 8846 m"></textarea>
         list.appendChild(card);
       });
 
-      // Bind preview card events cleanly
       list.querySelectorAll(".opt-item").forEach(el => {
         el.addEventListener("click", () => {
           const qIdx = parseInt(el.dataset.q, 10);
