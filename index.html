@@ -178,7 +178,7 @@
       margin-bottom: 2.25rem;
     }
 
-    /* Action Buttons Container (Centered cleanly for single or multiple items) */
+    /* Action Buttons Container */
     .action-grid {
       display: flex;
       flex-wrap: wrap;
@@ -203,6 +203,7 @@
       border: 2px solid var(--sky-border);
       background-color: var(--bg-sky-soft);
       color: var(--primary-sky-dark);
+      cursor: pointer;
     }
 
     .portal-btn:hover {
@@ -329,15 +330,10 @@
         </div>
       </a>
 
-      <!-- Desktop Menu Buttons (Uncomment extra links later when needed) -->
+      <!-- Desktop Menu Buttons -->
       <div class="nav-links">
         <a href="index.html" class="nav-btn active">Home</a>
         <a href="practice.html" class="nav-btn">Practice Mode</a>
-        <!--
-        <a href="daily-quiz.html" class="nav-btn">Daily Quiz</a>
-        <a href="study-material.html" class="nav-btn">Study Material</a>
-        <a href="leaderboard.html" class="nav-btn">Leaderboard</a>
-        -->
       </div>
 
       <!-- Login Button -->
@@ -365,9 +361,9 @@
       <h1>Rupesh Loksewa GK Quiz</h1>
       <p>Start practicing General Knowledge questions right away</p>
 
-      <!-- Main Portal Button (Only Practice Mode active; uncomment others when needed) -->
+      <!-- Main Portal Buttons linking to practice.html in the same folder -->
       <div class="action-grid">
-        <a href="practice.html" class="portal-btn primary-action">
+        <a href="./practice.html" role="button" class="portal-btn primary-action">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M9 11l3 3L22 4"/>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
@@ -375,32 +371,12 @@
           Practice Mode
         </a>
 
-        <!--
-        <a href="daily-quiz.html" class="portal-btn">
+        <a href="./practice.html" role="button" class="portal-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="10"/>
-            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+            <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>
           </svg>
-          Daily Quiz
+          Start Practice Quiz
         </a>
-
-        <a href="study-material.html" class="portal-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-          Study Material
-        </a>
-
-        <a href="leaderboard.html" class="portal-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="18" y1="20" x2="18" y2="10"/>
-            <line x1="12" y1="20" x2="12" y2="4"/>
-            <line x1="6" y1="20" x2="6" y2="14"/>
-          </svg>
-          Leaderboard
-        </a>
-        -->
       </div>
     </section>
   </main>
@@ -413,7 +389,7 @@
       </svg>
       <span>Home</span>
     </a>
-    <a href="practice.html" class="mobile-tab">
+    <a href="./practice.html" class="mobile-tab">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M9 11l3 3L22 4"/>
         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
