@@ -120,6 +120,35 @@
       border: 1px solid var(--sky-border);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn-add {
+      text-decoration: none;
+      background-color: var(--bg-sky-soft);
+      color: var(--primary-sky-dark);
+      border: 1.5px solid var(--sky-border);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add:hover {
+      background-color: var(--primary-sky);
+      border-color: var(--primary-sky);
+      color: #ffffff;
+    }
+
     .btn-login {
       text-decoration: none;
       background-color: var(--primary-sky);
@@ -223,6 +252,13 @@
     .portal-btn.primary-action:hover {
       background-color: var(--primary-sky-dark);
       border-color: var(--primary-sky-dark);
+    }
+
+    .portal-btn.add-only-btn {
+      min-width: 68px;
+      padding: 1.15rem 1.5rem;
+      font-size: 1.65rem;
+      line-height: 1;
     }
 
     .portal-btn svg {
@@ -336,8 +372,11 @@
         <a href="practice.html" class="nav-btn">Practice Mode</a>
       </div>
 
-      <!-- Login Button -->
-      <a href="login.html" class="btn-login">Login</a>
+      <!-- Header Right Actions -->
+      <div class="header-actions">
+        <a href="./add.html" class="btn-add" title="Add Question">+</a>
+        <a href="login.html" class="btn-login">Login</a>
+      </div>
     </nav>
   </header>
 
@@ -361,7 +400,7 @@
       <h1>Rupesh Loksewa GK Quiz</h1>
       <p>Start practicing General Knowledge questions right away</p>
 
-      <!-- Main Portal Buttons linking to practice.html in the same folder -->
+      <!-- Main Portal Buttons linking to practice.html and add.html in the same folder -->
       <div class="action-grid">
         <a href="./practice.html" role="button" class="portal-btn primary-action">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -377,6 +416,8 @@
           </svg>
           Start Practice Quiz
         </a>
+
+        <a href="./add.html" role="button" class="portal-btn add-only-btn" title="Add Question">+</a>
       </div>
     </section>
   </main>
@@ -395,6 +436,13 @@
         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
       </svg>
       <span>Practice</span>
+    </a>
+    <a href="./add.html" class="mobile-tab" title="Add Question">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      <span>+</span>
     </a>
     <a href="login.html" class="mobile-tab">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
