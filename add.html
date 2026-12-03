@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -379,12 +379,19 @@
       outline: none;
     }
 
-    /* Status Toast */
+    /* Floating Top Status Banner so alerts are always visible */
     .status-msg {
-      padding: 1rem;
-      border-radius: 10px;
-      font-weight: 600;
-      margin-top: 1rem;
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      min-width: 320px;
+      max-width: 92vw;
+      padding: 1rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
       display: none;
       text-align: center;
     }
@@ -393,14 +400,14 @@
       display: block;
       background: var(--success-bg);
       color: #166534;
-      border: 1px solid #86efac;
+      border: 2px solid #22c55e;
     }
 
     .status-msg.error {
       display: block;
       background: #fee2e2;
       color: #991b1b;
-      border: 1px solid #fca5a5;
+      border: 2px solid #ef4444;
     }
 
     .hidden {
@@ -435,19 +442,21 @@
     </nav>
   </header>
 
+  <div id="statusMsg" class="status-msg"></div>
+
   <main>
     <section class="panel">
       <div class="panel-header">
         <h1>Upload GK Questions</h1>
-        <span class="badge-count" id="totalDbCount">Loading database count...</span>
+        <span class="badge-count" id="totalDbCount">Connecting to Firebase...</span>
       </div>
 
       <!-- Mode Switcher -->
       <div class="mode-tabs">
-        <button type="button" class="tab-btn active" id="tabBulk" onclick="switchMode('bulk')">
+        <button type="button" class="tab-btn active" id="tabBulk">
           📋 Bulk Copy & Paste (Multiple)
         </button>
-        <button type="button" class="tab-btn" id="tabSingle" onclick="switchMode('single')">
+        <button type="button" class="tab-btn" id="tabSingle">
           ✍️ Single Question Form
         </button>
       </div>
@@ -475,7 +484,7 @@
       <!-- ================= BULK COPY-PASTE SECTION ================= -->
       <div id="bulkSection">
         <div class="helper-box">
-          <strong>How to use Bulk Paste:</strong> Copy & paste multiple questions below. It supports Nepali (<code>क)</code>, <code>१.</code>, <code>अ)</code>) and English (<code>A)</code>, <code>a.</code>, <code>1.</code>) formats—whether options are on separate lines or the same line. If you put <code>*</code> or <code>Ans:</code> it auto-ticks, or you can simply <strong>click/tick the correct radio button</strong> in the preview below!
+          <strong>How to use Bulk Paste:</strong> Copy & paste multiple questions below. It supports Nepali (<code>क)</code>, <code>१.</code>, <code>अ)</code>) and English (<code>A)</code>, <code>a.</code>, <code>1.</code>) formats. If you put <code>*</code> or <code>Ans:</code> it auto-ticks, or you can simply <strong>click/tick the correct radio button</strong> in the preview below!
         </div>
 
         <div class="form-group">
@@ -495,10 +504,10 @@ D) 8846 m"></textarea>
         </div>
 
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <button type="button" class="btn btn-primary" onclick="parseBulkQuestions()">
+          <button type="button" class="btn btn-primary" id="extractBtn">
             ⚡ Extract & Preview Questions
           </button>
-          <button type="button" class="btn btn-outline" onclick="clearBulk()">
+          <button type="button" class="btn btn-outline" id="clearBulkBtn">
             Clear Box
           </button>
         </div>
@@ -507,7 +516,7 @@ D) 8846 m"></textarea>
         <div id="previewContainer" class="hidden">
           <div class="preview-list" id="previewList"></div>
           <div style="margin-top: 1.5rem;">
-            <button type="button" class="btn btn-success" id="uploadBulkBtn" onclick="uploadAllParsed()">
+            <button type="button" class="btn btn-success" id="uploadBulkBtn">
               ☁️ Upload All Checked Questions to Firebase
             </button>
           </div>
@@ -523,30 +532,28 @@ D) 8846 m"></textarea>
 
         <label>Options (Tick the circle next to the correct answer)</label>
         <div class="options-grid" style="margin-bottom: 1.25rem;">
-          <label class="opt-item" id="sOptBox0" onclick="selectSingleOpt(0)">
+          <label class="opt-item" id="sOptBox0" data-idx="0">
             <input type="radio" name="singleCorrect" value="0" />
-            <input type="text" id="singleOpt0" placeholder="Option 1 (क / A)" onclick="event.stopPropagation()" />
+            <input type="text" id="singleOpt0" placeholder="Option 1 (क / A)" />
           </label>
-          <label class="opt-item" id="sOptBox1" onclick="selectSingleOpt(1)">
+          <label class="opt-item" id="sOptBox1" data-idx="1">
             <input type="radio" name="singleCorrect" value="1" />
-            <input type="text" id="singleOpt1" placeholder="Option 2 (ख / B)" onclick="event.stopPropagation()" />
+            <input type="text" id="singleOpt1" placeholder="Option 2 (ख / B)" />
           </label>
-          <label class="opt-item" id="sOptBox2" onclick="selectSingleOpt(2)">
+          <label class="opt-item" id="sOptBox2" data-idx="2">
             <input type="radio" name="singleCorrect" value="2" />
-            <input type="text" id="singleOpt2" placeholder="Option 3 (ग / C)" onclick="event.stopPropagation()" />
+            <input type="text" id="singleOpt2" placeholder="Option 3 (ग / C)" />
           </label>
-          <label class="opt-item" id="sOptBox3" onclick="selectSingleOpt(3)">
+          <label class="opt-item" id="sOptBox3" data-idx="3">
             <input type="radio" name="singleCorrect" value="3" />
-            <input type="text" id="singleOpt3" placeholder="Option 4 (घ / D)" onclick="event.stopPropagation()" />
+            <input type="text" id="singleOpt3" placeholder="Option 4 (घ / D)" />
           </label>
         </div>
 
-        <button type="button" class="btn btn-success" id="uploadSingleBtn" onclick="uploadSingleQuestion()">
+        <button type="button" class="btn btn-success" id="uploadSingleBtn">
           ☁️ Save Question to Firebase
         </button>
       </div>
-
-      <div id="statusMsg" class="status-msg"></div>
     </section>
   </main>
 
@@ -555,12 +562,13 @@ D) 8846 m"></textarea>
     import {
       getFirestore,
       collection,
+      doc,
       addDoc,
+      writeBatch,
       getCountFromServer,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Your exact Firebase Web App Config (quiz-question-b72a8)
     const firebaseConfig = {
       apiKey: "AIzaSyDVtxjJGq9Bv7cfa_uiohO8arhSaWHdoGQ",
       authDomain: "quiz-question-b72a8.firebaseapp.com",
@@ -576,15 +584,32 @@ D) 8846 m"></textarea>
     const questionsRef = collection(db, "questions");
 
     let parsedQuestions = [];
+    let statusTimer = null;
+
+    function showStatus(msg, isError = false) {
+      if (isError) console.error(msg);
+      else console.log(msg);
+
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = "status-msg " + (isError ? "error" : "success");
+
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        el.style.display = "none";
+        el.className = "status-msg";
+      }, 6500);
+    }
 
     // Update live count of questions in Firestore
     async function refreshCount() {
+      const badge = document.getElementById("totalDbCount");
       try {
         const snapshot = await getCountFromServer(questionsRef);
-        document.getElementById("totalDbCount").textContent =
-          `Total Questions in DB: ${snapshot.data().count}`;
+        badge.textContent = `Total Questions in DB: ${snapshot.data().count}`;
       } catch (err) {
-        document.getElementById("totalDbCount").textContent = "DB Connected";
+        console.error("Firestore connection/count error:", err);
+        badge.textContent = `⚠️ DB Read Blocked (${err.code || "check rules"})`;
       }
     }
     refreshCount();
@@ -594,15 +619,9 @@ D) 8846 m"></textarea>
       return custom || document.getElementById("categorySelect").value;
     }
 
-    function showStatus(msg, isError = false) {
-      const el = document.getElementById("statusMsg");
-      el.textContent = msg;
-      el.className = "status-msg " + (isError ? "error" : "success");
-    }
-
     // Mode Switcher
-    window.switchMode = function(mode) {
-      document.getElementById("statusMsg").style.display = "none";
+    function switchMode(mode) {
+      document.getElementById("statusMsg").className = "status-msg";
       if (mode === "bulk") {
         document.getElementById("tabBulk").classList.add("active");
         document.getElementById("tabSingle").classList.remove("active");
@@ -614,10 +633,13 @@ D) 8846 m"></textarea>
         document.getElementById("singleSection").classList.remove("hidden");
         document.getElementById("bulkSection").classList.add("hidden");
       }
-    };
+    }
+
+    document.getElementById("tabBulk").addEventListener("click", () => switchMode("bulk"));
+    document.getElementById("tabSingle").addEventListener("click", () => switchMode("single"));
 
     // Single Option Highlight
-    window.selectSingleOpt = function(idx) {
+    function selectSingleOpt(idx) {
       for (let i = 0; i < 4; i++) {
         const box = document.getElementById(`sOptBox${i}`);
         const radio = box.querySelector('input[type="radio"]');
@@ -629,10 +651,16 @@ D) 8846 m"></textarea>
           radio.checked = false;
         }
       }
-    };
+    }
+
+    for (let i = 0; i < 4; i++) {
+      const box = document.getElementById(`sOptBox${i}`);
+      box.addEventListener("click", () => selectSingleOpt(i));
+      box.querySelector('input[type="text"]').addEventListener("click", (e) => e.stopPropagation());
+    }
 
     // Upload Single Question
-    window.uploadSingleQuestion = async function() {
+    document.getElementById("uploadSingleBtn").addEventListener("click", async () => {
       const qText = document.getElementById("singleQ").value.trim();
       const opts = [
         document.getElementById("singleOpt0").value.trim(),
@@ -643,11 +671,11 @@ D) 8846 m"></textarea>
       const checkedRadio = document.querySelector('input[name="singleCorrect"]:checked');
 
       if (!qText || opts.some(o => !o)) {
-        showStatus("Please fill in the question and all 4 options.", true);
+        showStatus("⚠️ Please fill in the question and all 4 options.", true);
         return;
       }
       if (!checkedRadio) {
-        showStatus("Please tick the circle next to the correct answer.", true);
+        showStatus("⚠️ Please tick the circle next to the correct answer.", true);
         return;
       }
 
@@ -664,7 +692,6 @@ D) 8846 m"></textarea>
           createdAt: serverTimestamp()
         });
 
-        // Reset form
         document.getElementById("singleQ").value = "";
         for (let i = 0; i < 4; i++) {
           document.getElementById(`singleOpt${i}`).value = "";
@@ -675,22 +702,21 @@ D) 8846 m"></textarea>
         showStatus("✅ Question saved to Firebase successfully!");
         refreshCount();
       } catch (err) {
-        showStatus("❌ Error saving question: " + err.message + " (Check Firestore Rules)", true);
+        showStatus(`❌ Firebase Error (${err.code}): ${err.message} — Update your Firestore Rules!`, true);
       } finally {
         btn.disabled = false;
         btn.textContent = "☁️ Save Question to Firebase";
       }
-    };
+    });
 
     // Smart Parser for Pasted Nepali & English MCQs
-    window.parseBulkQuestions = function() {
+    function parseBulkQuestions() {
       const raw = document.getElementById("bulkText").value.trim();
       if (!raw) {
-        showStatus("Paste some questions into the text box first.", true);
+        showStatus("⚠️ Paste some questions into the text box first.", true);
         return;
       }
 
-      // Normalize inline options onto new lines if pasted on one line
       const normalized = raw
         .replace(/\s+([कखगघअआइईA-Da-d][\)\.\]])\s+/g, "\n$1 ")
         .replace(/\r\n/g, "\n");
@@ -712,7 +738,6 @@ D) 8846 m"></textarea>
       };
 
       for (let line of lines) {
-        // Check if line states an answer key like "Ans: B" or "उत्तर: ख"
         const ansMatch = line.match(ansRegex);
         if (ansMatch && current) {
           const idx = letterToIndex(ansMatch[1]);
@@ -720,26 +745,21 @@ D) 8846 m"></textarea>
           continue;
         }
 
-        // Check if line is an option
         const optMatch = line.match(optRegex);
-        // Treat as option only if we already started a question AND it doesn't look like a numbered question (e.g. "1. What is...")
         const isNumberedQuestion = /^[0-9०-९]+[\.\)]\s*.{12,}/.test(line) && (!current || current.options.length >= 4);
 
         if (optMatch && current && !isNumberedQuestion && current.options.length < 4) {
           let optText = optMatch[2].trim();
-          // Detect asterisk (*) or (correct) marker
           if (optText.startsWith("*") || optText.endsWith("*") || /\(correct\)|\[correct\]/i.test(optText)) {
             optText = optText.replace(/^\*|\*$/g, "").replace(/\(correct\)|\[correct\]/gi, "").trim();
             current.answer = current.options.length;
           }
           current.options.push(optText);
         } else {
-          // Save previous question if valid
           if (current && current.options.length >= 2) {
             while (current.options.length < 4) current.options.push("");
             parsedQuestions.push(current);
           }
-          // Strip leading question number like "1." or "१)"
           const cleanQ = line.replace(/^(?:Q\.?\s*)?[0-9०-९]+[\.\)\:\-]\s*/i, "").trim();
           current = {
             question: cleanQ,
@@ -755,13 +775,13 @@ D) 8846 m"></textarea>
       }
 
       if (parsedQuestions.length === 0) {
-        showStatus("Could not detect questions & options. Make sure options start with क), ख), ग), घ) or A), B), C), D).", true);
+        showStatus("⚠️ Could not detect questions & options. Ensure options start with क), ख), ग), घ) or A), B), C), D).", true);
         return;
       }
 
-      document.getElementById("statusMsg").style.display = "none";
+      showStatus(`✅ Extracted ${parsedQuestions.length} questions. Tick any missing answers and click Upload.`);
       renderPreview();
-    };
+    }
 
     function renderPreview() {
       const container = document.getElementById("previewContainer");
@@ -784,11 +804,9 @@ D) 8846 m"></textarea>
         item.options.forEach((opt, oIdx) => {
           const isChecked = item.answer === oIdx;
           optionsHtml += `
-            <label class="opt-item ${isChecked ? "selected" : ""}" id="optBox_${qIdx}_${oIdx}" onclick="tickAnswer(${qIdx}, ${oIdx})">
+            <label class="opt-item ${isChecked ? "selected" : ""}" data-q="${qIdx}" data-o="${oIdx}">
               <input type="radio" name="correct_${qIdx}" ${isChecked ? "checked" : ""} />
-              <input type="text" value="${opt.replace(/"/g, "&quot;")}"
-                onchange="updateOptText(${qIdx}, ${oIdx}, this.value)"
-                onclick="event.stopPropagation()" />
+              <input type="text" value="${opt.replace(/"/g, "&quot;")}" data-q="${qIdx}" data-o="${oIdx}" />
             </label>
           `;
         });
@@ -797,10 +815,9 @@ D) 8846 m"></textarea>
           <div class="q-card-top">
             <div style="flex: 1;">
               <span class="q-num">Question #${qIdx + 1} ${item.answer === -1 ? "⚠️ (Tick correct option)" : "✅"}</span>
-              <input type="text" class="q-input" value="${item.question.replace(/"/g, "&quot;")}"
-                onchange="updateQText(${qIdx}, this.value)" />
+              <input type="text" class="q-input" value="${item.question.replace(/"/g, "&quot;")}" data-q="${qIdx}" />
             </div>
-            <button type="button" class="btn-remove" onclick="removeParsed(${qIdx})">Remove</button>
+            <button type="button" class="btn-remove" data-q="${qIdx}">Remove</button>
           </div>
           <div class="options-grid">
             ${optionsHtml}
@@ -808,59 +825,87 @@ D) 8846 m"></textarea>
         `;
         list.appendChild(card);
       });
+
+      // Bind preview card events cleanly
+      list.querySelectorAll(".opt-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const qIdx = parseInt(el.dataset.q, 10);
+          const oIdx = parseInt(el.dataset.o, 10);
+          parsedQuestions[qIdx].answer = oIdx;
+          renderPreview();
+        });
+      });
+
+      list.querySelectorAll('.opt-item input[type="text"]').forEach(inp => {
+        inp.addEventListener("click", e => e.stopPropagation());
+        inp.addEventListener("input", e => {
+          const qIdx = parseInt(e.target.dataset.q, 10);
+          const oIdx = parseInt(e.target.dataset.o, 10);
+          parsedQuestions[qIdx].options[oIdx] = e.target.value.trim();
+        });
+      });
+
+      list.querySelectorAll(".q-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const qIdx = parseInt(e.target.dataset.q, 10);
+          parsedQuestions[qIdx].question = e.target.value.trim();
+        });
+      });
+
+      list.querySelectorAll(".btn-remove").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const qIdx = parseInt(e.target.dataset.q, 10);
+          parsedQuestions.splice(qIdx, 1);
+          renderPreview();
+        });
+      });
     }
 
-    window.tickAnswer = function(qIdx, oIdx) {
-      parsedQuestions[qIdx].answer = oIdx;
-      renderPreview();
-    };
-
-    window.updateQText = function(qIdx, val) {
-      parsedQuestions[qIdx].question = val.trim();
-    };
-
-    window.updateOptText = function(qIdx, oIdx, val) {
-      parsedQuestions[qIdx].options[oIdx] = val.trim();
-    };
-
-    window.removeParsed = function(qIdx) {
-      parsedQuestions.splice(qIdx, 1);
-      renderPreview();
-    };
-
-    window.clearBulk = function() {
+    function clearBulk() {
       document.getElementById("bulkText").value = "";
       parsedQuestions = [];
       renderPreview();
-      document.getElementById("statusMsg").style.display = "none";
-    };
+    }
 
-    // Batch Upload All Parsed Questions
-    window.uploadAllParsed = async function() {
-      if (parsedQuestions.length === 0) return;
+    document.getElementById("extractBtn").addEventListener("click", parseBulkQuestions);
+    document.getElementById("clearBulkBtn").addEventListener("click", () => {
+      clearBulk();
+      document.getElementById("statusMsg").className = "status-msg";
+    });
+
+    // Atomic Batch Upload All Parsed Questions
+    document.getElementById("uploadBulkBtn").addEventListener("click", async () => {
+      if (parsedQuestions.length === 0) {
+        showStatus("⚠️ No questions to upload.", true);
+        return;
+      }
 
       const missingIdx = parsedQuestions.findIndex(q => q.answer === -1);
       if (missingIdx !== -1) {
         showStatus(`⚠️ Please tick the correct option for Question #${missingIdx + 1} before uploading.`, true);
-        document.getElementById(`qCard_${missingIdx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+        const target = document.getElementById(`qCard_${missingIdx}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
 
       const emptyOptIdx = parsedQuestions.findIndex(q => !q.question || q.options.some(o => !o));
       if (emptyOptIdx !== -1) {
         showStatus(`⚠️ Question #${emptyOptIdx + 1} has an empty question or option field.`, true);
+        const target = document.getElementById(`qCard_${emptyOptIdx}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
 
       const btn = document.getElementById("uploadBulkBtn");
       btn.disabled = true;
+      btn.textContent = `Uploading ${parsedQuestions.length} questions...`;
       const category = getSelectedCategory();
 
       try {
-        for (let i = 0; i < parsedQuestions.length; i++) {
-          btn.textContent = `Uploading ${i + 1} of ${parsedQuestions.length}...`;
-          const item = parsedQuestions[i];
-          await addDoc(questionsRef, {
+        const batch = writeBatch(db);
+        for (const item of parsedQuestions) {
+          const newDocRef = doc(questionsRef);
+          batch.set(newDocRef, {
             question: item.question,
             options: item.options,
             answer: item.answer,
@@ -869,17 +914,19 @@ D) 8846 m"></textarea>
           });
         }
 
+        await batch.commit();
+
         const uploadedCount = parsedQuestions.length;
         clearBulk();
         showStatus(`✅ Successfully uploaded ${uploadedCount} questions to Firebase!`);
         refreshCount();
       } catch (err) {
-        showStatus("❌ Upload failed: " + err.message + " (Make sure Firestore Rules allow write)", true);
+        showStatus(`❌ Firebase Upload Failed (${err.code}): ${err.message} — Check Firestore Rules!`, true);
       } finally {
         btn.disabled = false;
         btn.textContent = "☁️ Upload All Checked Questions to Firebase";
       }
-    };
+    });
   </script>
 </body>
 </html>
