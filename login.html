@@ -188,6 +188,12 @@
             border-color: var(--primary);
         }
 
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
         .btn {
             width: 100%;
             padding: 12px;
@@ -212,9 +218,21 @@
             background: var(--primary-hover);
         }
 
-        .btn-primary:disabled {
+        .btn-primary:disabled,
+        .btn-secondary:disabled {
             background: #94a3b8;
+            color: #ffffff;
             cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #e0f2fe;
+            color: var(--primary);
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-secondary:hover {
+            background: #bae6fd;
         }
 
         .btn-outline {
@@ -393,16 +411,17 @@
     </header>
 
     <main>
-        <!-- STEP 1: LOGIN VIEW -->
+        <!-- STEP 1: LOGIN & REGISTER VIEW -->
         <div id="loginCard" class="card">
             <div class="card-header">
                 <div class="icon-box">🔐</div>
-                <h1>Admin / User Login</h1>
-                <p>Enter your ID name and 4-digit PIN to continue</p>
+                <h1 id="authTitle">Admin / User Login</h1>
+                <p id="authSubtitle">Enter your ID name and 4-digit PIN to continue</p>
             </div>
 
             <div id="loginAlert" class="alert"></div>
 
+            <!-- LOGIN FORM -->
             <form id="loginForm">
                 <div class="form-group">
                     <label for="loginName">ID Name</label>
@@ -412,7 +431,26 @@
                     <label for="loginPin">4-Digit PIN</label>
                     <input type="password" id="loginPin" placeholder="••••" maxlength="4" pattern="\d{4}" inputmode="numeric" required>
                 </div>
-                <button type="submit" id="loginBtn" class="btn btn-primary">Login</button>
+                <div class="btn-row">
+                    <button type="submit" id="loginBtn" class="btn btn-primary">Login</button>
+                    <button type="button" id="showAddIdBtn" class="btn btn-secondary">+ Add ID</button>
+                </div>
+            </form>
+
+            <!-- CREATE NEW ID FORM (TOGGLED BY "ADD ID" BUTTON) -->
+            <form id="registerForm" class="hidden">
+                <div class="form-group">
+                    <label for="regName">New ID Name</label>
+                    <input type="text" id="regName" placeholder="Choose an ID name" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="regPin">Create 4-Digit Password / PIN</label>
+                    <input type="password" id="regPin" placeholder="e.g. 1234" maxlength="4" pattern="\d{4}" inputmode="numeric" required autocomplete="off">
+                </div>
+                <div class="btn-row">
+                    <button type="submit" id="regSaveBtn" class="btn btn-primary">Save New ID</button>
+                    <button type="button" id="backToLoginBtn" class="btn btn-secondary">Back to Login</button>
+                </div>
             </form>
         </div>
 
@@ -488,15 +526,15 @@
             onSnapshot 
         } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-        // Your Firebase Configuration from Project Settings
+        // Firebase Configuration from "competitor details" Project Settings
         const firebaseConfig = {
-            apiKey: "AIzaSyC6oSrYr1qM6Wv1Ny9sBxYMRvnj2-9Zstk",
-            authDomain: "addname.firebaseapp.com",
-            projectId: "addname",
-            storageBucket: "addname.firebasestorage.app",
-            messagingSenderId: "888328098222",
-            appId: "1:888328098222:web:3dbfdc8ac52664a7aeb83f",
-            measurementId: "G-DS4C2YPEHQ"
+            apiKey: "AIzaSyCBoRd7nov-XJBUidkLHgsMbiMPALKJC1E",
+            authDomain: "competitor-details.firebaseapp.com",
+            projectId: "competitor-details",
+            storageBucket: "competitor-details.firebasestorage.app",
+            messagingSenderId: "871765090473",
+            appId: "1:871765090473:web:15477ea4c083a0c9e389b8",
+            measurementId: "G-22XGNHM2ET"
         };
 
         // Initialize Firebase & Firestore
@@ -508,6 +546,11 @@
         const loginCard = document.getElementById("loginCard");
         const dashboardCard = document.getElementById("dashboardCard");
         const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const authTitle = document.getElementById("authTitle");
+        const authSubtitle = document.getElementById("authSubtitle");
+        const showAddIdBtn = document.getElementById("showAddIdBtn");
+        const backToLoginBtn = document.getElementById("backToLoginBtn");
         const loginAlert = document.getElementById("loginAlert");
         const dashAlert = document.getElementById("dashAlert");
         const addIdForm = document.getElementById("addIdForm");
@@ -530,12 +573,82 @@
             }, 4000);
         }
 
-        // Helper: Restrict PIN inputs to digits only
-        document.getElementById("loginPin").addEventListener("input", (e) => {
-            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+        // Helper: Restrict PIN inputs to 4 digits only
+        ["loginPin", "regPin", "newPin"].forEach((id) => {
+            document.getElementById(id).addEventListener("input", (e) => {
+                e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+            });
         });
-        document.getElementById("newPin").addEventListener("input", (e) => {
-            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+
+        // Toggle between Login Form and Create New ID Form
+        showAddIdBtn.addEventListener("click", () => {
+            loginForm.classList.add("hidden");
+            registerForm.classList.remove("hidden");
+            authTitle.textContent = "Create New ID";
+            authSubtitle.textContent = "Register a new ID name and 4-digit PIN in the database";
+            loginAlert.className = "alert";
+        });
+
+        backToLoginBtn.addEventListener("click", () => {
+            registerForm.classList.add("hidden");
+            loginForm.classList.remove("hidden");
+            authTitle.textContent = "Admin / User Login";
+            authSubtitle.textContent = "Enter your ID name and 4-digit PIN to continue";
+            loginAlert.className = "alert";
+        });
+
+        // Handle Create New ID Submit (from Login screen)
+        registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const regName = document.getElementById("regName").value.trim().toLowerCase();
+            const regPin = document.getElementById("regPin").value.trim();
+            const regSaveBtn = document.getElementById("regSaveBtn");
+
+            if (!regName) {
+                showAlert(loginAlert, "Please enter an ID name.", "error");
+                return;
+            }
+
+            if (!/^\d{4}$/.test(regPin)) {
+                showAlert(loginAlert, "PIN must be exactly 4 digits.", "error");
+                return;
+            }
+
+            regSaveBtn.disabled = true;
+            regSaveBtn.textContent = "Saving...";
+
+            try {
+                // Check if ID already exists in Firestore
+                const q = query(usersCol, where("name", "==", regName));
+                const existing = await getDocs(q);
+
+                if (!existing.empty) {
+                    showAlert(loginAlert, `ID "${regName}" already exists! Choose another name.`, "error");
+                    return;
+                }
+
+                // Save new ID and PIN to Firestore
+                await addDoc(usersCol, {
+                    name: regName,
+                    pin: regPin,
+                    createdAt: new Date().toISOString()
+                });
+
+                registerForm.reset();
+                registerForm.classList.add("hidden");
+                loginForm.classList.remove("hidden");
+                authTitle.textContent = "Admin / User Login";
+                authSubtitle.textContent = "Enter your ID name and 4-digit PIN to continue";
+                document.getElementById("loginName").value = regName;
+
+                showAlert(loginAlert, `ID "${regName}" saved to database! You can now log in.`, "success");
+            } catch (error) {
+                console.error("Registration error:", error);
+                showAlert(loginAlert, "Database error: " + error.message, "error");
+            } finally {
+                regSaveBtn.disabled = false;
+                regSaveBtn.textContent = "Save New ID";
+            }
         });
 
         // Check if already logged in
@@ -643,7 +756,7 @@
             });
         }
 
-        // Add New ID & 4-Digit PIN to Firestore
+        // Add New ID & 4-Digit PIN to Firestore (from Dashboard)
         addIdForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const newName = document.getElementById("newName").value.trim().toLowerCase();
@@ -673,7 +786,8 @@
             try {
                 await addDoc(usersCol, {
                     name: newName,
-                    pin: newPin
+                    pin: newPin,
+                    createdAt: new Date().toISOString()
                 });
                 addIdForm.reset();
                 showAlert(dashAlert, `ID "${newName}" saved to database!`, "success");
