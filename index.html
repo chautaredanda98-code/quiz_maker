@@ -95,86 +95,10 @@
       color: var(--accent-amber);
     }
 
-    /* Desktop Navigation Links (Hidden until logged in) */
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .nav-links.unlocked {
-      display: flex;
-    }
-
-    .nav-btn {
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background-color: var(--bg-sky);
-      color: var(--primary-sky-dark);
-    }
-
-    .nav-btn.active {
-      background-color: var(--bg-sky);
-      color: var(--primary-sky-dark);
-      border: 1px solid var(--sky-border);
-    }
-
     .header-actions {
       display: flex;
       align-items: center;
       gap: 0.65rem;
-    }
-
-    .btn-add {
-      text-decoration: none;
-      background-color: var(--bg-sky-soft);
-      color: var(--primary-sky-dark);
-      border: 1.5px solid var(--sky-border);
-      font-weight: 700;
-      font-size: 1.35rem;
-      line-height: 1;
-      width: 38px;
-      height: 38px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-add.unlocked {
-      display: inline-flex;
-    }
-
-    .btn-add:hover {
-      background-color: var(--primary-sky);
-      border-color: var(--primary-sky);
-      color: #ffffff;
-    }
-
-    .user-badge {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-sky-soft);
-      border: 1px solid var(--sky-border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary-sky-dark);
-    }
-
-    .user-badge.unlocked {
-      display: inline-flex;
     }
 
     .btn-login {
@@ -194,21 +118,13 @@
       background-color: var(--primary-sky-dark);
     }
 
-    .btn-logout {
-      background-color: var(--danger);
-    }
-
-    .btn-logout:hover {
-      background-color: #b91c1c;
-    }
-
     /* ================= MAIN CONTAINER ================= */
     main {
       flex: 1;
       max-width: 1150px;
       width: 100%;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 5.5rem;
+      padding: 2.5rem 1.5rem 3.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -229,6 +145,12 @@
     .auth-header {
       text-align: center;
       margin-bottom: 1.5rem;
+    }
+
+    .center-logo {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto;
     }
 
     .auth-header h1 {
@@ -349,142 +271,6 @@
       border: 1px solid #bbf7d0;
     }
 
-    /* ================= HOME PORTAL (SHOWN AFTER LOGIN) ================= */
-    .home-panel {
-      display: none;
-      background: var(--card-bg);
-      border: 1px solid var(--sky-border);
-      border-radius: 20px;
-      padding: 3rem 2rem;
-      width: 100%;
-      max-width: 720px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.1);
-    }
-
-    .home-panel.unlocked {
-      display: block;
-    }
-
-    .center-logo {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 0.85rem;
-    }
-
-    .home-panel h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--primary-sky-dark);
-      margin-bottom: 0.4rem;
-    }
-
-    .home-panel p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .action-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.15rem;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .portal-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      text-decoration: none;
-      padding: 1.15rem 2.25rem;
-      min-width: 260px;
-      border-radius: 14px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      transition: all 0.2s ease;
-      border: 2px solid var(--sky-border);
-      background-color: var(--bg-sky-soft);
-      color: var(--primary-sky-dark);
-      cursor: pointer;
-    }
-
-    .portal-btn:hover {
-      background-color: var(--primary-sky);
-      border-color: var(--primary-sky);
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
-    }
-
-    .portal-btn.primary-action {
-      background-color: var(--primary-sky);
-      border-color: var(--primary-sky);
-      color: #ffffff;
-    }
-
-    .portal-btn.primary-action:hover {
-      background-color: var(--primary-sky-dark);
-      border-color: var(--primary-sky-dark);
-    }
-
-    .portal-btn.add-only-btn {
-      min-width: 68px;
-      padding: 1.15rem 1.5rem;
-      font-size: 1.65rem;
-      line-height: 1;
-    }
-
-    .portal-btn svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-    }
-
-    /* ================= MOBILE BOTTOM BAR (HIDDEN UNTIL LOGGED IN) ================= */
-    .mobile-bottom-nav {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: var(--card-bg);
-      border-top: 2px solid var(--sky-border);
-      padding: 0.5rem 0.25rem;
-      justify-content: space-around;
-      z-index: 100;
-      box-shadow: 0 -2px 10px rgba(2, 132, 199, 0.08);
-    }
-
-    .mobile-tab {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-decoration: none;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 600;
-      gap: 4px;
-      padding: 4px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .mobile-tab.active,
-    .mobile-tab:hover {
-      color: var(--primary-sky);
-    }
-
-    .mobile-tab svg {
-      width: 22px;
-      height: 22px;
-    }
-
     /* ================= FOOTER ================= */
     footer {
       text-align: center;
@@ -493,31 +279,9 @@
       color: var(--text-muted);
     }
 
-    /* ================= RESPONSIVE ================= */
     @media (max-width: 768px) {
-      .nav-links.unlocked {
-        display: none;
-      }
-
-      .mobile-bottom-nav.unlocked {
-        display: flex;
-      }
-
-      .portal-btn {
-        width: 100%;
-      }
-
-      .home-panel,
       .auth-panel {
         padding: 2rem 1.25rem;
-      }
-
-      .home-panel h1 {
-        font-size: 1.55rem;
-      }
-
-      footer {
-        padding-bottom: 4.75rem;
       }
     }
   </style>
@@ -543,28 +307,17 @@
         </div>
       </a>
 
-      <!-- Desktop Menu Buttons (Only visible after verified DB login) -->
-      <div class="nav-links" id="desktopNav">
-        <a href="./index.html" class="nav-btn active">Home</a>
-        <a href="./practice.html" class="nav-btn">Practice Mode</a>
-      </div>
-
-      <!-- Header Right Actions -->
       <div class="header-actions">
-        <span class="user-badge" id="userBadge"></span>
-        <a href="./add.html" class="btn-add" id="headerAddBtn" title="Add Question">+</a>
         <button type="button" class="btn-login" id="headerAuthBtn">Login</button>
       </div>
     </nav>
   </header>
 
-  <!-- MAIN CONTENT AREA -->
+  <!-- MAIN CONTENT AREA (LOGIN BARRIER) -->
   <main>
-
-    <!-- 1. LOGIN / CREATE ACCOUNT BARRIER PANEL (ONLY OPTION SHOWN INITIALLY) -->
     <section class="auth-panel" id="authPanel">
       <div class="auth-header">
-        <svg class="center-logo" style="width:68px;height:68px;margin-bottom:0;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="center-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="18" fill="#E0F2FE"/>
           <path d="M32 12L10 22.5L32 33L54 22.5L32 12Z" fill="#0369A1"/>
           <path d="M19.5 27.5V35.5C19.5 38.8 25.1 41.5 32 41.5C38.9 41.5 44.5 38.8 44.5 35.5V27.5L32 33L19.5 27.5Z" fill="#0284C7"/>
@@ -574,7 +327,7 @@
           <line x1="32" y1="45.5" x2="32" y2="55.5" stroke="#0369A1" stroke-width="2.2"/>
         </svg>
         <h1 id="authTitle">Member Login</h1>
-        <p id="authSubtitle">Sign in with your ID Name and PIN to unlock the system</p>
+        <p id="authSubtitle">Sign in with your ID Name and PIN to open Practice Mode</p>
       </div>
 
       <!-- Switch between Login & Create Account -->
@@ -595,7 +348,7 @@
           <label for="loginPin">PIN</label>
           <input type="password" id="loginPin" inputmode="numeric" placeholder="Enter your PIN" required autocomplete="current-password" />
         </div>
-        <button type="submit" class="auth-submit" id="loginSubmitBtn">Login to Quiz System</button>
+        <button type="submit" class="auth-submit" id="loginSubmitBtn">Login & Open Practice Mode</button>
       </form>
 
       <!-- Create New Account Form -->
@@ -606,84 +359,16 @@
         </div>
         <div class="form-group">
           <label for="regPin">Create PIN</label>
-          <input type="password" id="regPin" inputmode="numeric" placeholder="Choose a PIN (min 4 characters)" minlength="4" required autocomplete="new-password" />
+          <input type="password" id="regPin" inputmode="numeric" placeholder="Choose a PIN (min 4 digits)" minlength="4" required autocomplete="new-password" />
         </div>
         <div class="form-group">
           <label for="regConfirmPin">Confirm PIN</label>
           <input type="password" id="regConfirmPin" inputmode="numeric" placeholder="Re-enter your PIN" minlength="4" required autocomplete="new-password" />
         </div>
-        <button type="submit" class="auth-submit" id="registerSubmitBtn">Create Account & Enter</button>
+        <button type="submit" class="auth-submit" id="registerSubmitBtn">Create Account & Open Practice Mode</button>
       </form>
     </section>
-
-    <!-- 2. SYSTEM PORTAL (UNLOCKED ONLY IF USER IS VERIFIED IN DATABASE) -->
-    <section class="home-panel" id="homePanel">
-      <svg class="center-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="18" fill="#E0F2FE"/>
-        <path d="M32 12L10 22.5L32 33L54 22.5L32 12Z" fill="#0369A1"/>
-        <path d="M19.5 27.5V35.5C19.5 38.8 25.1 41.5 32 41.5C38.9 41.5 44.5 38.8 44.5 35.5V27.5L32 33L19.5 27.5Z" fill="#0284C7"/>
-        <path d="M50 24.5V36.5" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="50" cy="37.5" r="2.4" fill="#F59E0B"/>
-        <path d="M13 42.5C19.5 40.5 27 42 32 45.5C37 42 44.5 40.5 51 42.5V53C44.5 51 37 52.5 32 55.5C27 52.5 19.5 51 13 53V42.5Z" fill="#FFFFFF" stroke="#0369A1" stroke-width="2.5" stroke-linejoin="round"/>
-        <line x1="32" y1="45.5" x2="32" y2="55.5" stroke="#0369A1" stroke-width="2.2"/>
-      </svg>
-
-      <h1>Rupesh Loksewa GK Quiz</h1>
-      <p id="welcomeSubtitle">Welcome! Start practicing General Knowledge questions right away</p>
-
-      <div class="action-grid">
-        <a href="./practice.html" role="button" class="portal-btn primary-action">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-          </svg>
-          Practice Mode
-        </a>
-
-        <a href="./practice.html" role="button" class="portal-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>
-          </svg>
-          Start Practice Quiz
-        </a>
-
-        <a href="./add.html" role="button" class="portal-btn add-only-btn" title="Add Question">+</a>
-      </div>
-    </section>
-
   </main>
-
-  <!-- MOBILE BOTTOM NAVIGATION BAR (ONLY VISIBLE AFTER VERIFIED DB LOGIN) -->
-  <nav class="mobile-bottom-nav" id="mobileNav">
-    <a href="./index.html" class="mobile-tab active">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-      </svg>
-      <span>Home</span>
-    </a>
-    <a href="./practice.html" class="mobile-tab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M9 11l3 3L22 4"/>
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-      </svg>
-      <span>Practice</span>
-    </a>
-    <a href="./add.html" class="mobile-tab" title="Add Question">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <line x1="12" y1="5" x2="12" y2="19"/>
-        <line x1="5" y1="12" x2="19" y2="12"/>
-      </svg>
-      <span>+</span>
-    </a>
-    <button type="button" class="mobile-tab" id="mobileLogoutBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-        <polyline points="16 17 21 12 16 7"/>
-        <line x1="21" y1="12" x2="9" y2="12"/>
-      </svg>
-      <span>Logout</span>
-    </button>
-  </nav>
 
   <footer>
     &copy; 2026 Rupesh Loksewa GK Quiz
@@ -693,10 +378,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      serverTimestamp
+      collection,
+      getDocs,
+      addDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // Connected to your Firebase project: addname
@@ -713,17 +397,14 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // DOM Elements
-    const authPanel = document.getElementById("authPanel");
-    const homePanel = document.getElementById("homePanel");
-    const desktopNav = document.getElementById("desktopNav");
-    const mobileNav = document.getElementById("mobileNav");
-    const headerAddBtn = document.getElementById("headerAddBtn");
-    const headerAuthBtn = document.getElementById("headerAuthBtn");
-    const userBadge = document.getElementById("userBadge");
-    const welcomeSubtitle = document.getElementById("welcomeSubtitle");
-    const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
+    // Collection matching your Firestore database screenshot: "addname"
+    const COLLECTION_NAME = "addname";
+    const SESSION_KEY = "rupesh_gk_logged_user";
 
+    // Clear old localStorage fallback so it only trusts Firestore
+    localStorage.removeItem("rupesh_gk_users_db");
+
+    // DOM Elements
     const tabLogin = document.getElementById("tabLogin");
     const tabRegister = document.getElementById("tabRegister");
     const authTitle = document.getElementById("authTitle");
@@ -734,21 +415,7 @@
     const registerForm = document.getElementById("registerForm");
     const loginSubmitBtn = document.getElementById("loginSubmitBtn");
     const registerSubmitBtn = document.getElementById("registerSubmitBtn");
-
-    const SESSION_KEY = "rupesh_gk_logged_user";
-
-    // Hash PIN with SHA-256 before storing/comparing in Firestore
-    async function hashPin(pin) {
-      const msgBuffer = new TextEncoder().encode(pin);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    // Normalize ID Name to create a clean Firestore document ID
-    function normalizeId(idName) {
-      return idName.trim().toLowerCase().replace(/\//g, "_");
-    }
+    const headerAuthBtn = document.getElementById("headerAuthBtn");
 
     function showStatus(message, type) {
       statusMsg.textContent = message;
@@ -760,74 +427,43 @@
       statusMsg.className = "status-msg";
     }
 
-    // Fetch user record directly from Firestore `users` collection
-    async function getUserFromDatabase(idName) {
-      const key = normalizeId(idName);
-      const userRef = doc(db, "users", key);
-      const snap = await getDoc(userRef);
-      return snap.exists() ? snap.data() : null;
-    }
+    // Search Firestore "addname" collection for a matching `name` field (case-insensitive)
+    async function findUserInFirestore(idName) {
+      const targetName = idName.trim().toLowerCase();
+      const snapshot = await getDocs(collection(db, COLLECTION_NAME));
+      let matchedUser = null;
 
-    // Save new user record (ID Name + PIN) directly into Firestore `users` collection
-    async function saveUserToDatabase(idName, pinHash) {
-      const key = normalizeId(idName);
-      const record = {
-        idName: idName.trim(),
-        idKey: key,
-        pinHash: pinHash,
-        createdAt: serverTimestamp()
-      };
-      const userRef = doc(db, "users", key);
-      await setDoc(userRef, record);
-      return record;
-    }
-
-    // Barrier Locked State (Only Login/Create Account visible)
-    function lockSystem() {
-      sessionStorage.removeItem(SESSION_KEY);
-      authPanel.style.display = "block";
-      homePanel.classList.remove("unlocked");
-      desktopNav.classList.remove("unlocked");
-      mobileNav.classList.remove("unlocked");
-      headerAddBtn.classList.remove("unlocked");
-      userBadge.classList.remove("unlocked");
-      headerAuthBtn.textContent = "Login";
-      headerAuthBtn.classList.remove("btn-logout");
-    }
-
-    // Unlocked State (Shown only when ID Name & PIN match Firestore)
-    function unlockSystem(displayName) {
-      sessionStorage.setItem(SESSION_KEY, displayName);
-      authPanel.style.display = "none";
-      homePanel.classList.add("unlocked");
-      desktopNav.classList.add("unlocked");
-      mobileNav.classList.add("unlocked");
-      headerAddBtn.classList.add("unlocked");
-      userBadge.textContent = "ID: " + displayName;
-      userBadge.classList.add("unlocked");
-      welcomeSubtitle.textContent =
-        "Welcome, " + displayName + "! Start practicing General Knowledge questions right away";
-      headerAuthBtn.textContent = "Logout";
-      headerAuthBtn.classList.add("btn-logout");
-    }
-
-    // Re-verify active session against Firestore whenever index.html is opened
-    async function verifyActiveSession() {
-      const savedId = sessionStorage.getItem(SESSION_KEY);
-      if (!savedId) {
-        lockSystem();
-        return;
-      }
-      try {
-        const userRecord = await getUserFromDatabase(savedId);
-        if (userRecord) {
-          unlockSystem(userRecord.idName);
-        } else {
-          lockSystem();
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        const dbName = String(data.name || data.idName || "").trim().toLowerCase();
+        if (dbName === targetName) {
+          matchedUser = {
+            id: docSnap.id,
+            name: String(data.name || data.idName).trim(),
+            pin: String(data.pin || "").trim()
+          };
         }
-      } catch (err) {
-        lockSystem();
-      }
+      });
+
+      return matchedUser;
+    }
+
+    // Save new user into Firestore "addname" collection with exact fields: name, pin, createdAt
+    async function createUserInFirestore(idName, pin) {
+      const cleanName = idName.trim();
+      const cleanPin = String(pin).trim();
+      const docRef = await addDoc(collection(db, COLLECTION_NAME), {
+        name: cleanName,
+        pin: cleanPin,
+        createdAt: new Date().toISOString()
+      });
+      return { id: docRef.id, name: cleanName, pin: cleanPin };
+    }
+
+    // Open regular Practice Mode after verified login/registration
+    function openPracticeMode(userName) {
+      sessionStorage.setItem(SESSION_KEY, userName);
+      window.location.href = "./practice.html";
     }
 
     // Switch Tabs: Login vs Create New Account
@@ -838,7 +474,7 @@
       loginForm.style.display = "block";
       registerForm.style.display = "none";
       authTitle.textContent = "Member Login";
-      authSubtitle.textContent = "Sign in with your ID Name and PIN to unlock the system";
+      authSubtitle.textContent = "Sign in with your ID Name and PIN to open Practice Mode";
     });
 
     tabRegister.addEventListener("click", () => {
@@ -851,7 +487,7 @@
       authSubtitle.textContent = "Register a new ID Name and PIN in the database";
     });
 
-    // Handle Login Submit (Checks if ID Name & PIN match Firestore database)
+    // Handle Login Submit
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatus();
@@ -865,38 +501,32 @@
       }
 
       loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = "Verifying Database...";
+      loginSubmitBtn.textContent = "Checking Database...";
 
       try {
-        const userRecord = await getUserFromDatabase(idName);
+        const userRecord = await findUserInFirestore(idName);
 
         if (!userRecord) {
           showStatus("ID Name not found in database. Please create a new account first.", "error");
           return;
         }
 
-        const enteredPinHash = await hashPin(pin);
-        // Checks hashed PIN (and also supports plain `pin` field if manually added in Firestore console)
-        const isMatch =
-          userRecord.pinHash === enteredPinHash ||
-          String(userRecord.pin || "") === pin;
-
-        if (!isMatch) {
+        if (userRecord.pin !== pin) {
           showStatus("Incorrect PIN for this ID Name.", "error");
           return;
         }
 
-        loginForm.reset();
-        unlockSystem(userRecord.idName);
+        showStatus("Verified! Opening Practice Mode...", "success");
+        openPracticeMode(userRecord.name);
       } catch (error) {
         showStatus("Database error: " + error.message, "error");
       } finally {
         loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = "Login to Quiz System";
+        loginSubmitBtn.textContent = "Login & Open Practice Mode";
       }
     });
 
-    // Handle Create New Account Submit (Records ID Name and PIN in Firestore)
+    // Handle Create New Account Submit
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatus();
@@ -919,42 +549,26 @@
       registerSubmitBtn.textContent = "Saving to Database...";
 
       try {
-        const existingUser = await getUserFromDatabase(idName);
+        const existingUser = await findUserInFirestore(idName);
         if (existingUser) {
           showStatus("This ID Name already exists in the database. Please login instead.", "error");
           return;
         }
 
-        const pinHash = await hashPin(pin);
-        const newUser = await saveUserToDatabase(idName, pinHash);
-
-        registerForm.reset();
-        unlockSystem(newUser.idName);
+        const newUser = await createUserInFirestore(idName, pin);
+        showStatus("Account saved to database! Opening Practice Mode...", "success");
+        openPracticeMode(newUser.name);
       } catch (error) {
-        showStatus("Could not save account to database: " + error.message, "error");
+        showStatus("Could not save to database: " + error.message, "error");
       } finally {
         registerSubmitBtn.disabled = false;
-        registerSubmitBtn.textContent = "Create Account & Enter";
+        registerSubmitBtn.textContent = "Create Account & Open Practice Mode";
       }
     });
 
-    // Header Login/Logout Button & Mobile Logout Button
     headerAuthBtn.addEventListener("click", () => {
-      if (sessionStorage.getItem(SESSION_KEY)) {
-        lockSystem();
-        clearStatus();
-      } else {
-        document.getElementById("loginIdName").focus();
-      }
+      document.getElementById("loginIdName").focus();
     });
-
-    mobileLogoutBtn.addEventListener("click", () => {
-      lockSystem();
-      clearStatus();
-    });
-
-    // Enforce barrier immediately on page load
-    verifyActiveSession();
   </script>
 
 </body>
