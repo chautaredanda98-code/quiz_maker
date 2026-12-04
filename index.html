@@ -57,7 +57,6 @@
       gap: 1rem;
     }
 
-    /* Logo */
     .logo-link {
       display: flex;
       align-items: center;
@@ -216,7 +215,7 @@
       justify-content: center;
     }
 
-    /* ================= AUTH / LOGIN CARD ================= */
+    /* ================= AUTH / LOGIN BARRIER CARD ================= */
     .auth-panel {
       background: var(--card-bg);
       border: 1px solid var(--sky-border);
@@ -528,7 +527,6 @@
   <!-- TOP NAVIGATION BAR -->
   <header>
     <nav class="navbar">
-      <!-- Brand Education Logo -->
       <a href="./index.html" class="logo-link">
         <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="14" fill="#E0F2FE"/>
@@ -563,7 +561,7 @@
   <!-- MAIN CONTENT AREA -->
   <main>
 
-    <!-- 1. LOGIN / CREATE ACCOUNT PANEL (ONLY OPTION SHOWN INITIALLY) -->
+    <!-- 1. LOGIN / CREATE ACCOUNT BARRIER PANEL (ONLY OPTION SHOWN INITIALLY) -->
     <section class="auth-panel" id="authPanel">
       <div class="auth-header">
         <svg class="center-logo" style="width:68px;height:68px;margin-bottom:0;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -576,7 +574,7 @@
           <line x1="32" y1="45.5" x2="32" y2="55.5" stroke="#0369A1" stroke-width="2.2"/>
         </svg>
         <h1 id="authTitle">Member Login</h1>
-        <p id="authSubtitle">Sign in with your ID Name and Password to unlock the system</p>
+        <p id="authSubtitle">Sign in with your ID Name and PIN to unlock the system</p>
       </div>
 
       <!-- Switch between Login & Create Account -->
@@ -594,8 +592,8 @@
           <input type="text" id="loginIdName" placeholder="Enter your ID name" required autocomplete="username" />
         </div>
         <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+          <label for="loginPin">PIN</label>
+          <input type="password" id="loginPin" inputmode="numeric" placeholder="Enter your PIN" required autocomplete="current-password" />
         </div>
         <button type="submit" class="auth-submit" id="loginSubmitBtn">Login to Quiz System</button>
       </form>
@@ -607,12 +605,12 @@
           <input type="text" id="regIdName" placeholder="Choose a unique ID name" required autocomplete="username" />
         </div>
         <div class="form-group">
-          <label for="regPassword">Create Password</label>
-          <input type="password" id="regPassword" placeholder="Choose a password (min 4 chars)" minlength="4" required autocomplete="new-password" />
+          <label for="regPin">Create PIN</label>
+          <input type="password" id="regPin" inputmode="numeric" placeholder="Choose a PIN (min 4 characters)" minlength="4" required autocomplete="new-password" />
         </div>
         <div class="form-group">
-          <label for="regConfirmPassword">Confirm Password</label>
-          <input type="password" id="regConfirmPassword" placeholder="Re-enter your password" minlength="4" required autocomplete="new-password" />
+          <label for="regConfirmPin">Confirm PIN</label>
+          <input type="password" id="regConfirmPin" inputmode="numeric" placeholder="Re-enter your PIN" minlength="4" required autocomplete="new-password" />
         </div>
         <button type="submit" class="auth-submit" id="registerSubmitBtn">Create Account & Enter</button>
       </form>
@@ -692,11 +690,6 @@
   </footer>
 
   <script type="module">
-    /* =========================================================================
-       DATABASE CONNECTION (Firebase Firestore + Local Fallback)
-       Replace the firebaseConfig object below with your Firestore project keys
-       so users are stored and verified directly in your Firestore `users` database.
-       ========================================================================= */
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore,
@@ -706,23 +699,19 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // Connected to your Firebase project: addname
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyC6oSrYr1qM6Wv1Ny9sBxYMRvnj2-9Zstk",
+      authDomain: "addname.firebaseapp.com",
+      projectId: "addname",
+      storageBucket: "addname.firebasestorage.app",
+      messagingSenderId: "888328098222",
+      appId: "1:888328098222:web:3dbfdc8ac52664a7aeb83f",
+      measurementId: "G-DS4C2YPEHQ"
     };
 
-    const isFirebaseConfigured =
-      firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
-
-    let db = null;
-    if (isFirebaseConfigured) {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     // DOM Elements
     const authPanel = document.getElementById("authPanel");
@@ -747,19 +736,18 @@
     const registerSubmitBtn = document.getElementById("registerSubmitBtn");
 
     const SESSION_KEY = "rupesh_gk_logged_user";
-    const LOCAL_DB_KEY = "rupesh_gk_users_db";
 
-    // Helper: Hash password with SHA-256
-    async function hashPassword(password) {
-      const msgBuffer = new TextEncoder().encode(password);
+    // Hash PIN with SHA-256 before storing/comparing in Firestore
+    async function hashPin(pin) {
+      const msgBuffer = new TextEncoder().encode(pin);
       const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
       return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
-    // Helper: Normalize ID Name for Database Key
+    // Normalize ID Name to create a clean Firestore document ID
     function normalizeId(idName) {
-      return idName.trim().toLowerCase();
+      return idName.trim().toLowerCase().replace(/\//g, "_");
     }
 
     function showStatus(message, type) {
@@ -772,41 +760,29 @@
       statusMsg.className = "status-msg";
     }
 
-    // Database Read: Fetch user record from Firestore (or fallback storage)
+    // Fetch user record directly from Firestore `users` collection
     async function getUserFromDatabase(idName) {
       const key = normalizeId(idName);
-      if (db) {
-        const userRef = doc(db, "users", key);
-        const snap = await getDoc(userRef);
-        return snap.exists() ? snap.data() : null;
-      } else {
-        const users = JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || "{}");
-        return users[key] || null;
-      }
+      const userRef = doc(db, "users", key);
+      const snap = await getDoc(userRef);
+      return snap.exists() ? snap.data() : null;
     }
 
-    // Database Write: Save new user record into Firestore (or fallback storage)
-    async function saveUserToDatabase(idName, passwordHash) {
+    // Save new user record (ID Name + PIN) directly into Firestore `users` collection
+    async function saveUserToDatabase(idName, pinHash) {
       const key = normalizeId(idName);
       const record = {
         idName: idName.trim(),
         idKey: key,
-        passwordHash: passwordHash,
-        createdAt: db ? serverTimestamp() : new Date().toISOString()
+        pinHash: pinHash,
+        createdAt: serverTimestamp()
       };
-
-      if (db) {
-        const userRef = doc(db, "users", key);
-        await setDoc(userRef, record);
-      } else {
-        const users = JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || "{}");
-        users[key] = record;
-        localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(users));
-      }
+      const userRef = doc(db, "users", key);
+      await setDoc(userRef, record);
       return record;
     }
 
-    // Toggle UI between Locked (Login Only) and Unlocked (System Running)
+    // Barrier Locked State (Only Login/Create Account visible)
     function lockSystem() {
       sessionStorage.removeItem(SESSION_KEY);
       authPanel.style.display = "block";
@@ -819,6 +795,7 @@
       headerAuthBtn.classList.remove("btn-logout");
     }
 
+    // Unlocked State (Shown only when ID Name & PIN match Firestore)
     function unlockSystem(displayName) {
       sessionStorage.setItem(SESSION_KEY, displayName);
       authPanel.style.display = "none";
@@ -834,7 +811,7 @@
       headerAuthBtn.classList.add("btn-logout");
     }
 
-    // Verify existing session against database on page load
+    // Re-verify active session against Firestore whenever index.html is opened
     async function verifyActiveSession() {
       const savedId = sessionStorage.getItem(SESSION_KEY);
       if (!savedId) {
@@ -861,7 +838,7 @@
       loginForm.style.display = "block";
       registerForm.style.display = "none";
       authTitle.textContent = "Member Login";
-      authSubtitle.textContent = "Sign in with your ID Name and Password to unlock the system";
+      authSubtitle.textContent = "Sign in with your ID Name and PIN to unlock the system";
     });
 
     tabRegister.addEventListener("click", () => {
@@ -871,19 +848,19 @@
       registerForm.style.display = "block";
       loginForm.style.display = "none";
       authTitle.textContent = "Create New Account";
-      authSubtitle.textContent = "Register a new ID Name and Password in the database";
+      authSubtitle.textContent = "Register a new ID Name and PIN in the database";
     });
 
-    // Handle Login Submit (Checks if ID Name exists in DB & password matches)
+    // Handle Login Submit (Checks if ID Name & PIN match Firestore database)
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatus();
 
       const idName = document.getElementById("loginIdName").value.trim();
-      const password = document.getElementById("loginPassword").value;
+      const pin = document.getElementById("loginPin").value.trim();
 
-      if (!idName || !password) {
-        showStatus("Please enter both ID Name and Password.", "error");
+      if (!idName || !pin) {
+        showStatus("Please enter both ID Name and PIN.", "error");
         return;
       }
 
@@ -898,9 +875,14 @@
           return;
         }
 
-        const enteredHash = await hashPassword(password);
-        if (userRecord.passwordHash !== enteredHash) {
-          showStatus("Incorrect password for this ID Name.", "error");
+        const enteredPinHash = await hashPin(pin);
+        // Checks hashed PIN (and also supports plain `pin` field if manually added in Firestore console)
+        const isMatch =
+          userRecord.pinHash === enteredPinHash ||
+          String(userRecord.pin || "") === pin;
+
+        if (!isMatch) {
+          showStatus("Incorrect PIN for this ID Name.", "error");
           return;
         }
 
@@ -914,27 +896,27 @@
       }
     });
 
-    // Handle Create New Account Submit
+    // Handle Create New Account Submit (Records ID Name and PIN in Firestore)
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatus();
 
       const idName = document.getElementById("regIdName").value.trim();
-      const password = document.getElementById("regPassword").value;
-      const confirmPassword = document.getElementById("regConfirmPassword").value;
+      const pin = document.getElementById("regPin").value.trim();
+      const confirmPin = document.getElementById("regConfirmPin").value.trim();
 
-      if (!idName || !password) {
+      if (!idName || !pin) {
         showStatus("Please fill in all fields.", "error");
         return;
       }
 
-      if (password !== confirmPassword) {
-        showStatus("Passwords do not match.", "error");
+      if (pin !== confirmPin) {
+        showStatus("PINs do not match.", "error");
         return;
       }
 
       registerSubmitBtn.disabled = true;
-      registerSubmitBtn.textContent = "Creating Account...";
+      registerSubmitBtn.textContent = "Saving to Database...";
 
       try {
         const existingUser = await getUserFromDatabase(idName);
@@ -943,13 +925,13 @@
           return;
         }
 
-        const passwordHash = await hashPassword(password);
-        const newUser = await saveUserToDatabase(idName, passwordHash);
+        const pinHash = await hashPin(pin);
+        const newUser = await saveUserToDatabase(idName, pinHash);
 
         registerForm.reset();
         unlockSystem(newUser.idName);
       } catch (error) {
-        showStatus("Could not create account: " + error.message, "error");
+        showStatus("Could not save account to database: " + error.message, "error");
       } finally {
         registerSubmitBtn.disabled = false;
         registerSubmitBtn.textContent = "Create Account & Enter";
@@ -971,7 +953,7 @@
       clearStatus();
     });
 
-    // Initialize state on load
+    // Enforce barrier immediately on page load
     verifyActiveSession();
   </script>
 
