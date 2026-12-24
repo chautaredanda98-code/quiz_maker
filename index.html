@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rupesh TSC License Practice</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #dbeafe;
+    }
+
+    /* Main Container */
+    main {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge.chapter {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* Button Grid */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    /* Practice Action Buttons */
+    .practice-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .practice-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
+      border-color: var(--primary);
+    }
+
+    .practice-btn.chapter-btn {
+      border-left-color: var(--accent);
+    }
+
+    .practice-btn.chapter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .btn-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Utility */
+    .hidden {
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Rupesh TSC License Practice</h1>
+    <p>Whole Model Sets &amp; Chapter-Wise MCQ Practice Portal</p>
+  </header>
+
+  <main>
+    <!-- Category Switcher -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="filterView('all', this)">All</button>
+      <button class="tab-btn" onclick="filterView('sets', this)">Whole Sets</button>
+      <button class="tab-btn" onclick="filterView('chapters', this)">Chapter-Wise</button>
+    </div>
+
+    <!-- =================================================
+         SECTION 1: WHOLE SET PRACTICE
+         To add a new set, copy-paste one <a> block below.
+    ================================================== -->
+    <section id="sets-section" class="section">
+      <div class="section-header">
+        <h2>Whole Set Practice</h2>
+        <span class="badge" id="set-count">0 Sets</span>
+      </div>
+
+      <div class="btn-grid" id="sets-grid">
+        <!-- Set 1 -->
+        <a href="quiz.html?type=set&id=set1" class="practice-btn">
+          <span class="btn-title">Model Set 1</span>
+          <span class="btn-meta">Full Syllabus • 50 MCQs</span>
+        </a>
+
+        <!-- Set 2 -->
+        <a href="quiz.html?type=set&id=set2" class="practice-btn">
+          <span class="btn-title">Model Set 2</span>
+          <span class="btn-meta">Full Syllabus • 50 MCQs</span>
+        </a>
+
+        <!-- ADD NEW WHOLE SET BUTTONS HERE (turn by turn) -->
+      </div>
+    </section>
+
+    <!-- =================================================
+         SECTION 2: CHAPTER-WISE PRACTICE
+         To add a new chapter, copy-paste one <a> block below.
+    ================================================== -->
+    <section id="chapters-section" class="section">
+      <div class="section-header">
+        <h2>Chapter-Wise Practice</h2>
+        <span class="badge chapter" id="chapter-count">0 Chapters</span>
+      </div>
+
+      <div class="btn-grid" id="chapters-grid">
+        <!-- Chapter 1 -->
+        <a href="quiz.html?type=chapter&id=shiksha_ain" class="practice-btn chapter-btn">
+          <span class="btn-title">शिक्षा ऐन र नियमावली</span>
+          <span class="btn-meta">Chapter 1 • Education Act &amp; Rules</span>
+        </a>
+
+        <!-- Chapter 2 -->
+        <a href="quiz.html?type=chapter&id=sambidhan" class="practice-btn chapter-btn">
+          <span class="btn-title">नेपालको संविधान</span>
+          <span class="btn-meta">Chapter 2 • Constitution of Nepal</span>
+        </a>
+
+        <!-- Chapter 3 -->
+        <a href="quiz.html?type=chapter&id=sikshya_manobigyan" class="practice-btn chapter-btn">
+          <span class="btn-title">शैक्षिक मनोविज्ञान</span>
+          <span class="btn-meta">Chapter 3 • Educational Psychology</span>
+        </a>
+
+        <!-- ADD NEW CHAPTER BUTTONS HERE (turn by turn) -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Rupesh TSC License Practice
+  </footer>
+
+  <script>
+    // Auto-update footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Auto-count buttons in each section as you add them
+    function updateCounts() {
+      const setTotal = document.querySelectorAll("#sets-grid .practice-btn").length;
+      const chapterTotal = document.querySelectorAll("#chapters-grid .practice-btn").length;
+      document.getElementById("set-count").textContent = `${setTotal} ${setTotal === 1 ? "Set" : "Sets"}`;
+      document.getElementById("chapter-count").textContent = `${chapterTotal} ${chapterTotal === 1 ? "Chapter" : "Chapters"}`;
+    }
+
+    // Tab switcher
+    function filterView(view, clickedBtn) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+
+      const setsSec = document.getElementById("sets-section");
+      const chapSec = document.getElementById("chapters-section");
+
+      setsSec.classList.toggle("hidden", view === "chapters");
+      chapSec.classList.toggle("hidden", view === "sets");
+    }
+
+    updateCounts();
+
+    /*
+     * DATABASE CONNECTION NOTE:
+     * Each button passes ?type=set&id=... or ?type=chapter&id=... to quiz.html.
+     * In quiz.html, read those parameters using:
+     *   const params = new URLSearchParams(window.location.search);
+     *   const type = params.get("type"); // "set" or "chapter"
+     *   const id = params.get("id");     // e.g., "set1" or "shiksha_ain"
+     * Then query your Firestore collection using `type` and `id`.
+     */
+  </script>
+</body>
+</html>
