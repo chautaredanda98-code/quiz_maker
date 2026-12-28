@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whole Set Uploader • Rupesh TSC License Practice</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #1e40af);
+      color: #ffffff;
+      padding: 22px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    main {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    /* File Drop Zone */
+    .drop-zone {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+
+    .drop-zone-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .drop-zone-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .file-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Preview List */
+    .preview-box {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 14px;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .preview-header {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .preview-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .preview-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .preview-q {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .preview-opts {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    @media (max-width: 600px) {
+      .preview-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-opts li.correct {
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    /* Status Alert */
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .status.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #fecaca;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .session-counter {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Whole Set File Uploader</h1>
+        <p>Rupesh TSC License Practice • Upload Full Set (.txt / .json) to Database</p>
+      </div>
+      <div class="nav-links">
+        <a href="add-question.html" class="back-link">&larr; Add Questions</a>
+        <a href="index.html" class="back-link">Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <form id="file-upload-form">
+        <!-- Set Selector -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="set-select">Select Whole Set</label>
+            <select id="set-select">
+              <option value="set1">Model Set 1 (set1)</option>
+              <option value="set2">Model Set 2 (set2)</option>
+              <option value="set3">Model Set 3 (set3)</option>
+              <option value="__custom__">+ Enter Custom Set ID...</option>
+            </select>
+          </div>
+
+          <div class="form-group hidden" id="custom-set-group">
+            <label for="custom-set-id">Custom Set ID</label>
+            <input type="text" id="custom-set-id" placeholder="e.g., set4" />
+          </div>
+        </div>
+
+        <!-- File Input Drop Zone -->
+        <div class="form-group">
+          <label>Upload Whole Set File</label>
+          <div class="drop-zone" id="drop-zone">
+            <div class="drop-zone-title">Click to choose a file or drag &amp; drop here</div>
+            <div class="drop-zone-sub">Supports <strong>.txt</strong> (Nepali/English MCQ format) or <strong>.json</strong> array</div>
+            <div id="file-badge" class="file-badge hidden"></div>
+            <input type="file" id="file-input" accept=".txt,.json" class="hidden" />
+          </div>
+          <p class="hint">
+            Text format: Question (१. or 1.), options A. B. C. D., and <strong>सही उत्तर: A/B/C/D</strong>.
+          </p>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="upload-btn" disabled>Upload Whole Set to Database</button>
+          <button type="button" class="btn-secondary" id="clear-btn">Clear</button>
+        </div>
+
+        <!-- Live Preview -->
+        <div id="preview-box" class="preview-box hidden">
+          <div class="preview-header" id="preview-header"></div>
+          <div id="preview-list"></div>
+        </div>
+      </form>
+
+      <div id="status-box" class="status"></div>
+      <div class="session-counter">Uploaded this session: <strong id="upload-count">0</strong></div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Rupesh TSC License Practice
+  </footer>
+
+  <!-- Firebase Firestore (Modular SDK) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      writeBatch,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================
+    // PASTE YOUR FIREBASE CONFIG HERE (same as add-question.html)
+    // =========================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+    const app = isConfigured ? initializeApp(firebaseConfig) : null;
+    const db = app ? getFirestore(app) : null;
+
+    // DOM Elements
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const setSelect = document.getElementById("set-select");
+    const customSetGroup = document.getElementById("custom-set-group");
+    const customSetInput = document.getElementById("custom-set-id");
+    const dropZone = document.getElementById("drop-zone");
+    const fileInput = document.getElementById("file-input");
+    const fileBadge = document.getElementById("file-badge");
+    const uploadBtn = document.getElementById("upload-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const form = document.getElementById("file-upload-form");
+    const previewBox = document.getElementById("preview-box");
+    const previewHeader = document.getElementById("preview-header");
+    const previewList = document.getElementById("preview-list");
+    const statusBox = document.getElementById("status-box");
+    const uploadCountEl = document.getElementById("upload-count");
+
+    let parsedQuestions = [];
+    let uploadedCount = 0;
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getTargetSetId() {
+      return setSelect.value === "__custom__"
+        ? customSetInput.value.trim()
+        : setSelect.value;
+    }
+
+    setSelect.addEventListener("change", () => {
+      const isCustom = setSelect.value === "__custom__";
+      customSetGroup.classList.toggle("hidden", !isCustom);
+      customSetInput.required = isCustom;
+    });
+
+    // Click & Drag-and-Drop handlers
+    dropZone.addEventListener("click", () => fileInput.click());
+
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("dragover");
+    });
+
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length > 0) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) {
+        handleFile(fileInput.files[0]);
+      }
+    });
+
+    function handleFile(file) {
+      fileBadge.textContent = `Selected: ${file.name}`;
+      fileBadge.classList.remove("hidden");
+      statusBox.className = "status";
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target.result;
+        let result;
+
+        if (file.name.toLowerCase().endsWith(".json")) {
+          result = parseJsonFile(content);
+        } else {
+          result = parseTextFile(content);
+        }
+
+        parsedQuestions = result.valid;
+        renderPreview(result);
+        uploadBtn.disabled = parsedQuestions.length === 0;
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function parseJsonFile(raw) {
+      try {
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data)) {
+          return { valid: [], errors: ["JSON file must contain an array of question objects."] };
+        }
+        const valid = [];
+        const errors = [];
+        data.forEach((item, i) => {
+          if (
+            item.question &&
+            Array.isArray(item.options) &&
+            item.options.length === 4 &&
+            typeof item.correctIndex === "number" &&
+            item.correctIndex >= 0 &&
+            item.correctIndex <= 3
+          ) {
+            valid.push({
+              question: String(item.question).trim(),
+              options: item.options.map(o => String(o).trim()),
+              correctIndex: item.correctIndex,
+              explanation: item.explanation ? String(item.explanation).trim() : ""
+            });
+          } else {
+            errors.push(`JSON item #${i + 1} is invalid.`);
+          }
+        });
+        return { valid, errors };
+      } catch (err) {
+        return { valid: [], errors: [`Invalid JSON format: ${err.message}`] };
+      }
+    }
+
+    function parseTextFile(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const questions = [];
+      let current = null;
+      const letterToIndex = { A: 0, B: 1, C: 2, D: 3 };
+
+      for (let rawLine of lines) {
+        let line = rawLine.trim().replace(/^[•·\-\*]+\s*/, "").trim();
+        if (!line) continue;
+
+        const ansMatch = line.match(/^(?:सही\s*उत्तर|उत्तर|Answer|Ans)\s*[:ः\-]?\s*([A-Da-d])\b/i);
+        if (ansMatch && current) {
+          current.correctIndex = letterToIndex[ansMatch[1].toUpperCase()];
+          questions.push(current);
+          current = null;
+          continue;
+        }
+
+        const optMatch = line.match(/^([A-Da-d])[\.\)]\s*(.+)$/);
+        if (optMatch && current) {
+          const idx = letterToIndex[optMatch[1].toUpperCase()];
+          current.options[idx] = optMatch[2].trim();
+          continue;
+        }
+
+        const cleanQuestion = line.replace(/^[०-९0-9]+[\.\)]\s*/, "").trim();
+
+        if (current && current.options.filter(Boolean).length === 4) {
+          questions.push(current);
+        }
+
+        current = {
+          question: cleanQuestion,
+          options: ["", "", "", ""],
+          correctIndex: -1,
+          explanation: ""
+        };
+      }
+
+      if (current && current.options.filter(Boolean).length === 4 && current.correctIndex !== -1) {
+        questions.push(current);
+      }
+
+      const valid = [];
+      const errors = [];
+      questions.forEach((q, i) => {
+        const missingOpts = q.options.some(o => !o);
+        if (!q.question || missingOpts || q.correctIndex === -1) {
+          errors.push(`Question #${i + 1} is incomplete.`);
+        } else {
+          valid.push(q);
+        }
+      });
+
+      return { valid, errors };
+    }
+
+    function renderPreview(parsed) {
+      if (parsed.valid.length === 0) {
+        previewBox.classList.add("hidden");
+        showStatus(
+          parsed.errors[0] || "No valid questions found in file.",
+          "error"
+        );
+        return;
+      }
+
+      const labels = ["A", "B", "C", "D"];
+      previewHeader.textContent = `Ready to upload ${parsed.valid.length} question${parsed.valid.length === 1 ? "" : "s"}`;
+      previewList.innerHTML = parsed.valid.map((q, idx) => `
+        <div class="preview-item">
+          <div class="preview-q">${idx + 1}. ${escapeHtml(q.question)}</div>
+          <ul class="preview-opts">
+            ${q.options.map((opt, oi) => `
+              <li class="${oi === q.correctIndex ? "correct" : ""}">
+                ${labels[oi]}. ${escapeHtml(opt)} ${oi === q.correctIndex ? "✓" : ""}
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      previewBox.classList.remove("hidden");
+
+      if (parsed.errors.length > 0) {
+        showStatus(`Parsed ${parsed.valid.length} valid, skipped ${parsed.errors.length}: ${parsed.errors[0]}`, "error");
+      } else {
+        statusBox.className = "status";
+      }
+    }
+
+    clearBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      fileBadge.classList.add("hidden");
+      previewBox.classList.add("hidden");
+      statusBox.className = "status";
+      parsedQuestions = [];
+      uploadBtn.disabled = true;
+    });
+
+    // Upload Whole Set to Firestore (in safe chunks of 450)
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) {
+        showStatus("Firebase is not configured yet. Paste your firebaseConfig in wholesetuploader.html.", "error");
+        return;
+      }
+
+      const targetId = getTargetSetId();
+      if (!targetId) {
+        showStatus("Please enter a valid Set ID.", "error");
+        return;
+      }
+
+      if (parsedQuestions.length === 0) {
+        showStatus("Please select a valid file first.", "error");
+        return;
+      }
+
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = "Uploading...";
+
+      try {
+        const colRef = collection(db, "questions");
+        const chunkSize = 450;
+
+        for (let i = 0; i < parsedQuestions.length; i += chunkSize) {
+          const chunk = parsedQuestions.slice(i, i + chunkSize);
+          const batch = writeBatch(db);
+
+          chunk.forEach((item) => {
+            const newDoc = doc(colRef);
+            batch.set(newDoc, {
+              type: "set",
+              targetId,
+              question: item.question,
+              options: item.options,
+              correctIndex: item.correctIndex,
+              explanation: item.explanation || "",
+              createdAt: serverTimestamp()
+            });
+          });
+
+          await batch.commit();
+        }
+
+        uploadedCount += parsedQuestions.length;
+        uploadCountEl.textContent = uploadedCount;
+        showStatus(`Successfully uploaded ${parsedQuestions.length} questions to "${targetId}"!`, "success");
+
+        // Reset file state
+        fileInput.value = "";
+        fileBadge.classList.add("hidden");
+        previewBox.classList.add("hidden");
+        parsedQuestions = [];
+      } catch (err) {
+        console.error(err);
+        showStatus(`Upload failed: ${err.message}`, "error");
+        uploadBtn.disabled = false;
+      } finally {
+        uploadBtn.textContent = "Upload Whole Set to Database";
+      }
+    });
+  </script>
+</body>
+</html>
