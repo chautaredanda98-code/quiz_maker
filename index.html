@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -325,9 +325,7 @@
       document.getElementById("chapter-count").textContent = `${chapterTotal} ${chapterTotal === 1 ? "Chapter" : "Chapters"}`;
     }
 
-  function openAddQuestion() {
-  window.location.href = "add-question.html";
-}  // Tab switcher
+    // Tab switcher
     function filterView(view, clickedBtn) {
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
       clickedBtn.classList.add("active");
@@ -339,9 +337,9 @@
       chapSec.classList.toggle("hidden", view === "sets");
     }
 
-    // Placeholder for adding questions to the database
+    // Open add-question.html when the + button is clicked
     function openAddQuestion() {
-      // Connect this to your add-question modal or redirect (e.g., window.location.href = "add-question.html";)
+      window.location.href = "add-question.html";
     }
 
     updateCounts();
