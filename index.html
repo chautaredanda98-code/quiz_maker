@@ -59,7 +59,7 @@
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 80px;
       flex: 1;
     }
 
@@ -174,6 +174,39 @@
       color: var(--muted);
     }
 
+    /* Floating Add (+) Button */
+    .fab-add {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(30, 64, 175, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      z-index: 1000;
+    }
+
+    .fab-add:hover {
+      background: #1d4ed8;
+      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.45);
+    }
+
+    .fab-add:active {
+      transform: scale(0.96);
+    }
+
     /* Utility */
     .hidden {
       display: none;
@@ -266,6 +299,16 @@
     </section>
   </main>
 
+  <!-- Floating Plus Button to Add Questions -->
+  <button
+    id="add-question-btn"
+    class="fab-add"
+    type="button"
+    title="Add Question to Database"
+    aria-label="Add Question to Database"
+    onclick="openAddQuestion()"
+  >+</button>
+
   <footer>
     &copy; <span id="year"></span> Rupesh TSC License Practice
   </footer>
@@ -292,6 +335,11 @@
 
       setsSec.classList.toggle("hidden", view === "chapters");
       chapSec.classList.toggle("hidden", view === "sets");
+    }
+
+    // Placeholder for adding questions to the database
+    function openAddQuestion() {
+      // Connect this to your add-question modal or redirect (e.g., window.location.href = "add-question.html";)
     }
 
     updateCounts();
