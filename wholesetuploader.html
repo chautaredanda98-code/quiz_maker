@@ -288,6 +288,15 @@
       font-weight: 700;
     }
 
+    .preview-ans-detail {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
     /* Status Alert */
     .status {
       margin-top: 16px;
@@ -385,7 +394,7 @@
             <input type="file" id="file-input" accept=".txt,.json" class="hidden" />
           </div>
           <p class="hint">
-            Text format: Question (१. or 1.), options A. B. C. D., and <strong>सही उत्तर: A/B/C/D</strong>.
+            Text format: Question (१. or 1.), options A. B. C. D., and <strong>सही उत्तर: A/B/C/D</strong>. Section headings (e.g. ३.१ ...) are automatically skipped.
           </p>
         </div>
 
@@ -421,21 +430,19 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =========================================================
-    // PASTE YOUR FIREBASE CONFIG HERE (same as add-question.html)
-    // =========================================================
+    // Firebase configuration for wholequestionuploader
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyAYYcZDBXpvyr_VyVnA_kvpGvrRAjwAFIM",
+      authDomain: "wholequestionuploader.firebaseapp.com",
+      projectId: "wholequestionuploader",
+      storageBucket: "wholequestionuploader.firebasestorage.app",
+      messagingSenderId: "696661439441",
+      appId: "1:696661439441:web:4bcfbfe757fbf062c166f0",
+      measurementId: "G-FNV7QY8NN2"
     };
 
-    const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
-    const app = isConfigured ? initializeApp(firebaseConfig) : null;
-    const db = app ? getFirestore(app) : null;
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     // DOM Elements
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -454,6 +461,7 @@
     const statusBox = document.getElementById("status-box");
     const uploadCountEl = document.getElementById("upload-count");
 
+    const OPTION_LABELS = ["A", "B", "C", "D"];
     let parsedQuestions = [];
     let uploadedCount = 0;
 
@@ -548,10 +556,13 @@
             item.correctIndex >= 0 &&
             item.correctIndex <= 3
           ) {
+            const cleanOptions = item.options.map(o => String(o).trim());
             valid.push({
               question: String(item.question).trim(),
-              options: item.options.map(o => String(o).trim()),
+              options: cleanOptions,
               correctIndex: item.correctIndex,
+              correctOption: OPTION_LABELS[item.correctIndex],
+              correctAnswer: cleanOptions[item.correctIndex],
               explanation: item.explanation ? String(item.explanation).trim() : ""
             });
           } else {
@@ -571,17 +582,28 @@
       const letterToIndex = { A: 0, B: 1, C: 2, D: 3 };
 
       for (let rawLine of lines) {
+        // Strip leading bullets (•, ·, -, *) and whitespace
         let line = rawLine.trim().replace(/^[•·\-\*]+\s*/, "").trim();
         if (!line) continue;
 
+        // Skip section/chapter headings like "३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली" or "3.1 ..."
+        if (/^[०-९0-9]+\.[०-९0-9]+\s+/.test(line)) {
+          continue;
+        }
+
+        // Match Answer line: "सही उत्तर: D", "उत्तर: A", "Answer: B", etc.
         const ansMatch = line.match(/^(?:सही\s*उत्तर|उत्तर|Answer|Ans)\s*[:ः\-]?\s*([A-Da-d])\b/i);
         if (ansMatch && current) {
-          current.correctIndex = letterToIndex[ansMatch[1].toUpperCase()];
+          const idx = letterToIndex[ansMatch[1].toUpperCase()];
+          current.correctIndex = idx;
+          current.correctOption = OPTION_LABELS[idx];
+          current.correctAnswer = current.options[idx] || "";
           questions.push(current);
           current = null;
           continue;
         }
 
+        // Match Option line: "A. ...", "B. ...", "C) ..."
         const optMatch = line.match(/^([A-Da-d])[\.\)]\s*(.+)$/);
         if (optMatch && current) {
           const idx = letterToIndex[optMatch[1].toUpperCase()];
@@ -589,6 +611,7 @@
           continue;
         }
 
+        // Match Question line: "१. ...", "1. ..."
         const cleanQuestion = line.replace(/^[०-९0-9]+[\.\)]\s*/, "").trim();
 
         if (current && current.options.filter(Boolean).length === 4) {
@@ -599,6 +622,8 @@
           question: cleanQuestion,
           options: ["", "", "", ""],
           correctIndex: -1,
+          correctOption: "",
+          correctAnswer: "",
           explanation: ""
         };
       }
@@ -614,6 +639,7 @@
         if (!q.question || missingOpts || q.correctIndex === -1) {
           errors.push(`Question #${i + 1} is incomplete.`);
         } else {
+          q.correctAnswer = q.options[q.correctIndex];
           valid.push(q);
         }
       });
@@ -631,7 +657,6 @@
         return;
       }
 
-      const labels = ["A", "B", "C", "D"];
       previewHeader.textContent = `Ready to upload ${parsed.valid.length} question${parsed.valid.length === 1 ? "" : "s"}`;
       previewList.innerHTML = parsed.valid.map((q, idx) => `
         <div class="preview-item">
@@ -639,10 +664,13 @@
           <ul class="preview-opts">
             ${q.options.map((opt, oi) => `
               <li class="${oi === q.correctIndex ? "correct" : ""}">
-                ${labels[oi]}. ${escapeHtml(opt)} ${oi === q.correctIndex ? "✓" : ""}
+                ${OPTION_LABELS[oi]}. ${escapeHtml(opt)} ${oi === q.correctIndex ? "✓" : ""}
               </li>
             `).join("")}
           </ul>
+          <div class="preview-ans-detail">
+            सही उत्तर: ${q.correctOption} — ${escapeHtml(q.correctAnswer)}
+          </div>
         </div>
       `).join("");
 
@@ -667,10 +695,6 @@
     // Upload Whole Set to Firestore (in safe chunks of 450)
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!db) {
-        showStatus("Firebase is not configured yet. Paste your firebaseConfig in wholesetuploader.html.", "error");
-        return;
-      }
 
       const targetId = getTargetSetId();
       if (!targetId) {
@@ -694,14 +718,17 @@
           const chunk = parsedQuestions.slice(i, i + chunkSize);
           const batch = writeBatch(db);
 
-          chunk.forEach((item) => {
+          chunk.forEach((item, idx) => {
             const newDoc = doc(colRef);
             batch.set(newDoc, {
               type: "set",
               targetId,
+              questionNumber: i + idx + 1,
               question: item.question,
               options: item.options,
               correctIndex: item.correctIndex,
+              correctOption: item.correctOption,
+              correctAnswer: item.correctAnswer,
               explanation: item.explanation || "",
               createdAt: serverTimestamp()
             });
