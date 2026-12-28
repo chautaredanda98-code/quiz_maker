@@ -10,6 +10,7 @@
       --primary-hover: #1d4ed8;
       --primary-light: #eff6ff;
       --accent: #0f766e;
+      --accent-hover: #115e59;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -96,6 +97,7 @@
       background: #e2e8f0;
       padding: 5px;
       border-radius: 10px;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -109,12 +111,55 @@
       color: #334155;
       cursor: pointer;
       transition: all 0.2s ease;
+      text-align: center;
+      text-decoration: none;
     }
 
     .tab-btn.active {
       background: #ffffff;
       color: var(--primary);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-btn.wholeset-link {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-btn.wholeset-link:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Whole Set Quick Banner */
+    .wholeset-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #115e59;
+    }
+
+    .btn-accent {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
     }
 
     /* Card */
@@ -382,6 +427,7 @@
     <div class="tabs">
       <button class="tab-btn active" id="tab-bulk" type="button">Paste Questions (Bulk)</button>
       <button class="tab-btn" id="tab-single" type="button">Single Question</button>
+      <a href="wholesetuploader.html" class="tab-btn wholeset-link">Whole Set File Uploader &rarr;</a>
     </div>
 
     <div class="card">
@@ -399,6 +445,12 @@
           <label for="target-id">Select Set / Chapter</label>
           <select id="target-id"></select>
         </div>
+      </div>
+
+      <!-- Quick Button to Whole Set Uploader when Whole Set is selected -->
+      <div class="wholeset-banner" id="wholeset-banner">
+        <span>Have a full set saved as a file (<code>.txt</code> or <code>.json</code>)? Upload it directly.</span>
+        <a href="wholesetuploader.html" class="btn-accent">Open Whole Set Uploader &rarr;</a>
       </div>
 
       <!-- Optional Custom ID Input -->
@@ -540,6 +592,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     const typeSelect = document.getElementById("category-type");
     const targetSelect = document.getElementById("target-id");
+    const wholesetBanner = document.getElementById("wholeset-banner");
     const customGroup = document.getElementById("custom-id-group");
     const customInput = document.getElementById("custom-id");
     const singleForm = document.getElementById("single-form");
@@ -565,6 +618,7 @@
       targetSelect.innerHTML = list
         .map(item => `<option value="${item.id}">${item.label}</option>`)
         .join("");
+      wholesetBanner.classList.toggle("hidden", typeSelect.value !== "set");
       toggleCustomInput();
     }
 
@@ -592,11 +646,9 @@
       const letterToIndex = { A: 0, B: 1, C: 2, D: 3 };
 
       for (let rawLine of lines) {
-        // Remove leading bullets (•, -, *, ·) and trim whitespace
         let line = rawLine.trim().replace(/^[•·\-\*]+\s*/, "").trim();
         if (!line) continue;
 
-        // 1. Check for Correct Answer line (e.g., "सही उत्तर: D" or "Answer: A")
         const ansMatch = line.match(/^(?:सही\s*उत्तर|उत्तर|Answer|Ans)\s*[:ः\-]?\s*([A-Da-d])\b/i);
         if (ansMatch && current) {
           current.correctIndex = letterToIndex[ansMatch[1].toUpperCase()];
@@ -605,7 +657,6 @@
           continue;
         }
 
-        // 2. Check for Option line (e.g., "A. ..." or "B) ...")
         const optMatch = line.match(/^([A-Da-d])[\.\)]\s*(.+)$/);
         if (optMatch && current) {
           const idx = letterToIndex[optMatch[1].toUpperCase()];
@@ -613,11 +664,8 @@
           continue;
         }
 
-        // 3. Otherwise, treat as a new Question line
-        // Strip leading Nepali/English question numbers like "१. " or "1. "
         const cleanQuestion = line.replace(/^[०-९0-9]+[\.\)]\s*/, "").trim();
 
-        // If a previous question was still open (missing answer line), save it if complete
         if (current && current.options.filter(Boolean).length === 4) {
           questions.push(current);
         }
@@ -634,7 +682,6 @@
         questions.push(current);
       }
 
-      // Validate parsed questions
       const valid = [];
       const errors = [];
       questions.forEach((q, i) => {
