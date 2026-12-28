@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Questions • Rupesh TSC License Practice</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      padding: 22px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    main {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      flex: 1;
+    }
+
+    /* Mode Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-tag {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Preview List */
+    .preview-box {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .preview-header {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .preview-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .preview-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .preview-q {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .preview-opts {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    @media (max-width: 600px) {
+      .preview-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-opts li.correct {
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    /* Status Alert */
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .status.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #fecaca;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .session-counter {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Upload Questions</h1>
+        <p>Rupesh TSC License Practice • Database Manager</p>
+      </div>
+      <a href="index.html" class="back-link">&larr; Back to Portal</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Mode Switcher -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-bulk" type="button">Paste Questions (Bulk)</button>
+      <button class="tab-btn" id="tab-single" type="button">Single Question</button>
+    </div>
+
+    <div class="card">
+      <!-- Target Category & ID -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category-type">Practice Type</label>
+          <select id="category-type">
+            <option value="set">Whole Set</option>
+            <option value="chapter">Chapter-Wise</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="target-id">Select Set / Chapter</label>
+          <select id="target-id"></select>
+        </div>
+      </div>
+
+      <!-- Optional Custom ID Input -->
+      <div class="form-group hidden" id="custom-id-group">
+        <label for="custom-id">Custom Set / Chapter ID</label>
+        <input type="text" id="custom-id" placeholder="e.g., set3 or it_ict" />
+        <p class="hint">Must match the <code>id=...</code> used in your index.html button link.</p>
+      </div>
+
+      <!-- BULK TEXT PASTE FORM -->
+      <form id="bulk-form">
+        <div class="form-group">
+          <label for="bulk-text">Paste Questions Directly</label>
+          <textarea id="bulk-text" rows="12" placeholder="१. नेपालको संविधानअनुसार राज्यका नीतिमध्ये नागरिकका आधारभूत आवश्यकतासम्बन्धी नीतिमा तलको कुन पर्दैन ? (सेट-१, प्र. १)
+• A. शिक्षालाई वैज्ञानिक, प्राविधिक, व्यावसायिक, सिपमूलक बनाउने,
+• B. शिक्षा क्षेत्रमा राज्यको लगानी अभिवृद्धि गर्ने,
+• C. नागरिकको व्यक्तित्व विकासका लागि पुस्तकालय र सूचना केन्द्रको व्यवस्था गर्ने,
+• D. शिक्षामा निजी क्षेत्रको लगानीलाई वृद्धि गर्दै लैजाने।
+• सही उत्तर: D"></textarea>
+          <p class="hint">Paste as many questions as you want. Supports Nepali/English numbering (१., 1.), options (A. B. C. D.), and <strong>सही उत्तर: A/B/C/D</strong>.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="preview-btn">Preview Questions</button>
+          <button type="submit" class="btn-primary" id="submit-bulk-btn">Upload All Questions</button>
+          <button type="button" class="btn-secondary" id="clear-bulk-btn">Clear</button>
+        </div>
+
+        <!-- Live Preview Box -->
+        <div id="preview-box" class="preview-box hidden">
+          <div class="preview-header" id="preview-header"></div>
+          <div id="preview-list"></div>
+        </div>
+      </form>
+
+      <!-- SINGLE QUESTION FORM -->
+      <form id="single-form" class="hidden">
+        <div class="form-group">
+          <label for="question-text">Question (Nepali or English)</label>
+          <textarea id="question-text" placeholder="Type or paste the MCQ question here..." required></textarea>
+        </div>
+
+        <label>Options</label>
+        <div class="options-grid">
+          <div class="option-box">
+            <span class="option-tag">A</span>
+            <input type="text" id="opt-0" placeholder="Option A" required />
+          </div>
+          <div class="option-box">
+            <span class="option-tag">B</span>
+            <input type="text" id="opt-1" placeholder="Option B" required />
+          </div>
+          <div class="option-box">
+            <span class="option-tag">C</span>
+            <input type="text" id="opt-2" placeholder="Option C" required />
+          </div>
+          <div class="option-box">
+            <span class="option-tag">D</span>
+            <input type="text" id="opt-3" placeholder="Option D" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="correct-index">Correct Answer</label>
+            <select id="correct-index" required>
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="explanation">Explanation (Optional)</label>
+            <input type="text" id="explanation" placeholder="Short reason or reference..." />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="submit-single-btn">Upload Question</button>
+          <button type="reset" class="btn-secondary">Clear</button>
+        </div>
+      </form>
+
+      <div id="status-box" class="status"></div>
+      <div class="session-counter">Uploaded this session: <strong id="upload-count">0</strong></div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Rupesh TSC License Practice
+  </footer>
+
+  <!-- Firebase Firestore (Modular SDK) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      writeBatch,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================
+    // PASTE YOUR FIREBASE CONFIG HERE (from Firebase Console)
+    // =========================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+    const app = isConfigured ? initializeApp(firebaseConfig) : null;
+    const db = app ? getFirestore(app) : null;
+
+    // Matching IDs from index.html
+    const TARGET_OPTIONS = {
+      set: [
+        { id: "set1", label: "Model Set 1 (set1)" },
+        { id: "set2", label: "Model Set 2 (set2)" },
+        { id: "__custom__", label: "+ Enter Custom Set ID..." }
+      ],
+      chapter: [
+        { id: "shiksha_ain", label: "शिक्षा ऐन र नियमावली (shiksha_ain)" },
+        { id: "sambidhan", label: "नेपालको संविधान (sambidhan)" },
+        { id: "sikshya_manobigyan", label: "शैक्षिक मनोविज्ञान (sikshya_manobigyan)" },
+        { id: "__custom__", label: "+ Enter Custom Chapter ID..." }
+      ]
+    };
+
+    // DOM Elements
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const typeSelect = document.getElementById("category-type");
+    const targetSelect = document.getElementById("target-id");
+    const customGroup = document.getElementById("custom-id-group");
+    const customInput = document.getElementById("custom-id");
+    const singleForm = document.getElementById("single-form");
+    const bulkForm = document.getElementById("bulk-form");
+    const tabSingle = document.getElementById("tab-single");
+    const tabBulk = document.getElementById("tab-bulk");
+    const bulkTextarea = document.getElementById("bulk-text");
+    const previewBox = document.getElementById("preview-box");
+    const previewHeader = document.getElementById("preview-header");
+    const previewList = document.getElementById("preview-list");
+    const statusBox = document.getElementById("status-box");
+    const uploadCountEl = document.getElementById("upload-count");
+
+    let uploadedCount = 0;
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`;
+    }
+
+    function populateTargets() {
+      const list = TARGET_OPTIONS[typeSelect.value];
+      targetSelect.innerHTML = list
+        .map(item => `<option value="${item.id}">${item.label}</option>`)
+        .join("");
+      toggleCustomInput();
+    }
+
+    function toggleCustomInput() {
+      const isCustom = targetSelect.value === "__custom__";
+      customGroup.classList.toggle("hidden", !isCustom);
+      customInput.required = isCustom;
+    }
+
+    function getSelectedTargetId() {
+      if (targetSelect.value === "__custom__") {
+        return customInput.value.trim();
+      }
+      return targetSelect.value;
+    }
+
+    // =========================================================
+    // PARSER FOR YOUR EXACT TEXT FORMAT
+    // =========================================================
+    function parsePastedQuestions(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const questions = [];
+      let current = null;
+
+      const letterToIndex = { A: 0, B: 1, C: 2, D: 3 };
+
+      for (let rawLine of lines) {
+        // Remove leading bullets (•, -, *, ·) and trim whitespace
+        let line = rawLine.trim().replace(/^[•·\-\*]+\s*/, "").trim();
+        if (!line) continue;
+
+        // 1. Check for Correct Answer line (e.g., "सही उत्तर: D" or "Answer: A")
+        const ansMatch = line.match(/^(?:सही\s*उत्तर|उत्तर|Answer|Ans)\s*[:ः\-]?\s*([A-Da-d])\b/i);
+        if (ansMatch && current) {
+          current.correctIndex = letterToIndex[ansMatch[1].toUpperCase()];
+          questions.push(current);
+          current = null;
+          continue;
+        }
+
+        // 2. Check for Option line (e.g., "A. ..." or "B) ...")
+        const optMatch = line.match(/^([A-Da-d])[\.\)]\s*(.+)$/);
+        if (optMatch && current) {
+          const idx = letterToIndex[optMatch[1].toUpperCase()];
+          current.options[idx] = optMatch[2].trim();
+          continue;
+        }
+
+        // 3. Otherwise, treat as a new Question line
+        // Strip leading Nepali/English question numbers like "१. " or "1. "
+        const cleanQuestion = line.replace(/^[०-९0-9]+[\.\)]\s*/, "").trim();
+
+        // If a previous question was still open (missing answer line), save it if complete
+        if (current && current.options.filter(Boolean).length === 4) {
+          questions.push(current);
+        }
+
+        current = {
+          question: cleanQuestion,
+          options: ["", "", "", ""],
+          correctIndex: -1,
+          explanation: ""
+        };
+      }
+
+      if (current && current.options.filter(Boolean).length === 4 && current.correctIndex !== -1) {
+        questions.push(current);
+      }
+
+      // Validate parsed questions
+      const valid = [];
+      const errors = [];
+      questions.forEach((q, i) => {
+        const missingOpts = q.options.some(o => !o);
+        if (!q.question || missingOpts || q.correctIndex === -1) {
+          errors.push(`Question #${i + 1} is incomplete (needs question, 4 options A-D, and सही उत्तर).`);
+        } else {
+          valid.push(q);
+        }
+      });
+
+      return { valid, errors };
+    }
+
+    function renderPreview(parsed) {
+      if (parsed.valid.length === 0) {
+        previewBox.classList.add("hidden");
+        showStatus("No valid questions detected. Check that each question has options A-D and 'सही उत्तर: A/B/C/D'.", "error");
+        return;
+      }
+
+      const labels = ["A", "B", "C", "D"];
+      previewHeader.textContent = `Detected ${parsed.valid.length} ready-to-upload question${parsed.valid.length === 1 ? "" : "s"}`;
+      previewList.innerHTML = parsed.valid.map((q, idx) => `
+        <div class="preview-item">
+          <div class="preview-q">${idx + 1}. ${escapeHtml(q.question)}</div>
+          <ul class="preview-opts">
+            ${q.options.map((opt, oi) => `
+              <li class="${oi === q.correctIndex ? "correct" : ""}">
+                ${labels[oi]}. ${escapeHtml(opt)} ${oi === q.correctIndex ? "✓" : ""}
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      previewBox.classList.remove("hidden");
+
+      if (parsed.errors.length > 0) {
+        showStatus(`Parsed ${parsed.valid.length} valid, but skipped ${parsed.errors.length}: ${parsed.errors[0]}`, "error");
+      } else {
+        statusBox.className = "status";
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Tab switching
+    tabBulk.addEventListener("click", () => {
+      tabBulk.classList.add("active");
+      tabSingle.classList.remove("active");
+      bulkForm.classList.remove("hidden");
+      singleForm.classList.add("hidden");
+      statusBox.className = "status";
+    });
+
+    tabSingle.addEventListener("click", () => {
+      tabSingle.classList.add("active");
+      tabBulk.classList.remove("active");
+      singleForm.classList.remove("hidden");
+      bulkForm.classList.add("hidden");
+      statusBox.className = "status";
+    });
+
+    typeSelect.addEventListener("change", populateTargets);
+    targetSelect.addEventListener("change", toggleCustomInput);
+
+    // Preview button
+    document.getElementById("preview-btn").addEventListener("click", () => {
+      const parsed = parsePastedQuestions(bulkTextarea.value);
+      renderPreview(parsed);
+    });
+
+    // Clear bulk button
+    document.getElementById("clear-bulk-btn").addEventListener("click", () => {
+      bulkTextarea.value = "";
+      previewBox.classList.add("hidden");
+      statusBox.className = "status";
+    });
+
+    // Bulk Upload Submit
+    bulkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) {
+        showStatus("Firebase is not configured yet. Paste your firebaseConfig in add-question.html.", "error");
+        return;
+      }
+
+      const targetId = getSelectedTargetId();
+      if (!targetId) {
+        showStatus("Please enter a valid Set or Chapter ID.", "error");
+        return;
+      }
+
+      const parsed = parsePastedQuestions(bulkTextarea.value);
+      renderPreview(parsed);
+
+      if (parsed.valid.length === 0) return;
+
+      const btn = document.getElementById("submit-bulk-btn");
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      try {
+        const batch = writeBatch(db);
+        const colRef = collection(db, "questions");
+
+        parsed.valid.forEach(item => {
+          const newDoc = doc(colRef);
+          batch.set(newDoc, {
+            type: typeSelect.value,
+            targetId,
+            question: item.question,
+            options: item.options,
+            correctIndex: item.correctIndex,
+            explanation: item.explanation,
+            createdAt: serverTimestamp()
+          });
+        });
+
+        await batch.commit();
+        uploadedCount += parsed.valid.length;
+        uploadCountEl.textContent = uploadedCount;
+        bulkTextarea.value = "";
+        previewBox.classList.add("hidden");
+        showStatus(`${parsed.valid.length} questions uploaded to "${targetId}"!`, "success");
+      } catch (err) {
+        console.error(err);
+        showStatus(`Upload failed: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload All Questions";
+      }
+    });
+
+    // Single Question Submit
+    singleForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) {
+        showStatus("Firebase is not configured yet. Paste your firebaseConfig in add-question.html.", "error");
+        return;
+      }
+
+      const targetId = getSelectedTargetId();
+      if (!targetId) {
+        showStatus("Please enter a valid Set or Chapter ID.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("submit-single-btn");
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      const payload = {
+        type: typeSelect.value,
+        targetId,
+        question: document.getElementById("question-text").value.trim(),
+        options: [
+          document.getElementById("opt-0").value.trim(),
+          document.getElementById("opt-1").value.trim(),
+          document.getElementById("opt-2").value.trim(),
+          document.getElementById("opt-3").value.trim()
+        ],
+        correctIndex: Number(document.getElementById("correct-index").value),
+        explanation: document.getElementById("explanation").value.trim(),
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        await addDoc(collection(db, "questions"), payload);
+        uploadedCount += 1;
+        uploadCountEl.textContent = uploadedCount;
+        singleForm.reset();
+        showStatus(`Question uploaded successfully to "${targetId}"!`, "success");
+      } catch (err) {
+        console.error(err);
+        showStatus(`Upload failed: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload Question";
+      }
+    });
+
+    populateTargets();
+  </script>
+</body>
+</html>
