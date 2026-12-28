@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -126,6 +126,46 @@
       color: var(--accent);
     }
 
+    /* Featured Whole Set CTA Button */
+    .whole-set-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .whole-set-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(30, 64, 175, 0.32);
+    }
+
+    .whole-set-cta .cta-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .whole-set-cta .cta-sub {
+      font-size: 0.84rem;
+      color: #dbeafe;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .whole-set-cta .cta-arrow {
+      font-size: 1.3rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     /* Button Grid */
     .btn-grid {
       display: grid;
@@ -247,6 +287,15 @@
         <h2>Whole Set Practice</h2>
         <span class="badge" id="set-count">0 Sets</span>
       </div>
+
+      <!-- Direct Link to playset.html -->
+      <a href="playset.html" class="whole-set-cta">
+        <div>
+          <span class="cta-title">Practice Whole Set</span>
+          <span class="cta-sub">Open all uploaded full-syllabus model sets</span>
+        </div>
+        <span class="cta-arrow">&rarr;</span>
+      </a>
 
       <div class="btn-grid" id="sets-grid">
         <!-- Set 1 -->
