@@ -130,7 +130,7 @@
       background: var(--accent-hover);
     }
 
-    /* Whole Set Quick Banner */
+    /* Quick Banner */
     .wholeset-banner {
       display: flex;
       align-items: center;
@@ -453,6 +453,12 @@
         <a href="wholesetuploader.html" class="btn-accent">Open Whole Set Uploader &rarr;</a>
       </div>
 
+      <!-- Quick Button to First Chapter Uploader when selected -->
+      <div class="wholeset-banner hidden" id="firstchapter-banner">
+        <span>Opening uploader for <strong>नेपालको राष्ट्रिय शिक्षा प्रणाली</strong>. Click below if it doesn't open automatically.</span>
+        <a href="firstchapter/firstchapterupload.html" class="btn-accent">Open First Chapter Uploader &rarr;</a>
+      </div>
+
       <!-- Optional Custom ID Input -->
       <div class="form-group hidden" id="custom-id-group">
         <label for="custom-id">Custom Set / Chapter ID</label>
@@ -582,6 +588,7 @@
       ],
       chapter: [
         { id: "shiksha_ain", label: "शिक्षा ऐन र नियमावली (shiksha_ain)" },
+        { id: "nepalko_rastriya_sikhya_pranali", label: "नेपालको राष्ट्रिय शिक्षा प्रणाली (nepalko_rastriya_sikhya_pranali)" },
         { id: "sambidhan", label: "नेपालको संविधान (sambidhan)" },
         { id: "sikshya_manobigyan", label: "शैक्षिक मनोविज्ञान (sikshya_manobigyan)" },
         { id: "__custom__", label: "+ Enter Custom Chapter ID..." }
@@ -593,6 +600,7 @@
     const typeSelect = document.getElementById("category-type");
     const targetSelect = document.getElementById("target-id");
     const wholesetBanner = document.getElementById("wholeset-banner");
+    const firstChapterBanner = document.getElementById("firstchapter-banner");
     const customGroup = document.getElementById("custom-id-group");
     const customInput = document.getElementById("custom-id");
     const singleForm = document.getElementById("single-form");
@@ -619,6 +627,7 @@
         .map(item => `<option value="${item.id}">${item.label}</option>`)
         .join("");
       wholesetBanner.classList.toggle("hidden", typeSelect.value !== "set");
+      firstChapterBanner.classList.add("hidden");
       toggleCustomInput();
     }
 
@@ -626,6 +635,11 @@
       const isCustom = targetSelect.value === "__custom__";
       customGroup.classList.toggle("hidden", !isCustom);
       customInput.required = isCustom;
+
+      const isFirstChapter =
+        typeSelect.value === "chapter" &&
+        targetSelect.value === "nepalko_rastriya_sikhya_pranali";
+      firstChapterBanner.classList.toggle("hidden", !isFirstChapter);
     }
 
     function getSelectedTargetId() {
@@ -753,7 +767,17 @@
     });
 
     typeSelect.addEventListener("change", populateTargets);
-    targetSelect.addEventListener("change", toggleCustomInput);
+
+    // Redirect when "नेपालको राष्ट्रिय शिक्षा प्रणाली" is selected
+    targetSelect.addEventListener("change", () => {
+      toggleCustomInput();
+      if (
+        typeSelect.value === "chapter" &&
+        targetSelect.value === "nepalko_rastriya_sikhya_pranali"
+      ) {
+        window.location.href = "firstchapter/firstchapterupload.html";
+      }
+    });
 
     // Preview button
     document.getElementById("preview-btn").addEventListener("click", () => {
