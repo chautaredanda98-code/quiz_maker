@@ -1,0 +1,862 @@
+
+Library
+Images
+Scheduled
+Customize
+
+More
+New notebook
+Nepal's Constitution: Structure, Rights, and Framework
+Chapter 2 Code Generation
+Chapter 2 Integration
+secondchapterupload.html HTML Code
+शिक्षक सेवा आयोग
+Document Conversion to PDF
+Document Compilation From Questions
+Update Index HTML
+शिक्षा क्विज कोड
+Updating Firestore Rules
+Add Question Code
+TSC Question Uploader
+TSC Index Code
+शिक्षा प्रश्न संग्रह
+Third Terminal Exam Paper
+दलको चुनावी भूमिका
+नमुना सेट २
+Sentence Rewriting Exercises
+Index Code Update
+Fixing Firestore Rules
+शिक्ष सेवा नमुना सेट
+Firebase Uploader Tool
+Add Whole Set Uploader
+Update Index HTML
+Quiz Question Upload
+HTML Plus Button
+Creating Firebase Databases
+Searching Repository Code
+Chapterwise Question Organization
+Question Paper Generation Project
+त्रिकोणमितीय प्रमाण
+Conversation with Gemini
+make similar game playchapter2.html code file that takes data from database
+
+Your HTML file is ready
+
+HTML icon
+playchapter2
+ HTML 
+Here is what was updated from playchapter1.html to build playchapter2.html:
+
+Chapter & Title: Updated to ३.२ शिक्षामा नवीनतम चिन्तन (Chapter 2) in the page title, header, and summary labels.
+
+Firebase Configuration: Connected to your sikshyama-nabinatam-chintan project using the exact config from your Project Settings screenshot and reading from the tsc_questions collection.
+
+Dynamic Sub-topics: Since your Chapter 2 documents store subchapter without a subchapterNumber field, the page automatically groups questions by their subchapter value directly from Firestore so every sub-topic appears with its exact question count.
+
+Feedback Enhancement: If a user picks the wrong option, the feedback message now also displays the answerText from the document alongside the correct option key (when present).   
+playchapter1.html
++ 2
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>३.२ शिक्षामा नवीनतम चिन्तन - Practice</title>
+  <style>
+    :root {
+      --primary: #134bc4;
+      --primary-dark: #0e3a99;
+      --teal: #007d73;
+      --teal-dark: #00635b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 20px auto;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back:hover {
+      background: #e2e8f0;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .chapter-header {
+      padding: 16px 18px;
+      border-left: 5px solid var(--teal);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-header h2 {
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .chapter-header span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .badge {
+      background: #e6f4f1;
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .mode-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    @media (max-width: 580px) {
+      .mode-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-outline-teal {
+      background: #ffffff;
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .subtopic-list {
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: grid;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    .subtopic-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.2s;
+    }
+
+    .subtopic-item:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .subtopic-item.empty {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .subtopic-title {
+      font-size: 0.93rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .subtopic-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .subtopic-count.has-q {
+      background: #e6f4f1;
+      color: var(--teal);
+    }
+
+    /* Quiz View */
+    .hidden {
+      display: none !important;
+    }
+
+    .quiz-meta {
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--teal);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-body {
+      padding: 20px 18px;
+    }
+
+    .q-source {
+      display: inline-block;
+      font-size: 0.76rem;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-key {
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .feedback.correct {
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .feedback.wrong {
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    .quiz-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Result View */
+    .result-box {
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #e6f4f1;
+      color: var(--teal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      border: 4px solid var(--teal);
+    }
+
+    .score-circle small {
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 16px 0 22px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>३.२ शिक्षामा नवीनतम चिन्तन</h1>
+    <p>Chapter 2 • Single Topic & Sub-topic Wise Practice</p>
+  </header>
+
+  <main class="container">
+    <div class="top-bar">
+      <a href="index.html" class="btn-back">← Home</a>
+      <button id="btnBackToTopics" class="btn-back hidden">← Sub-topics</button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingCard" class="card loading">
+      Firestore बाट प्रश्नहरू लोड हुँदैछन्... कृपया एकछिन पर्खनुहोस्।
+    </div>
+
+    <!-- Topic Selection View -->
+    <section id="topicView" class="card hidden">
+      <div class="chapter-header">
+        <div>
+          <h2>३.२ शिक्षामा नवीनतम चिन्तन</h2>
+          <span id="chapterSummary">Loading...</span>
+        </div>
+        <span class="badge" id="totalBadge">0 प्रश्न</span>
+      </div>
+
+      <div class="mode-actions">
+        <button id="btnPracticeAll" class="btn-teal">
+          <span>Practice All</span>
+          <span>→</span>
+        </button>
+        <button id="btnToggleSubtopics" class="btn-outline-teal">
+          <span>Practice Sub-topic Wise</span>
+          <span id="toggleIcon">▼</span>
+        </button>
+      </div>
+
+      <div id="subtopicList" class="subtopic-list">
+        <!-- Subtopics will be rendered dynamically from Firestore -->
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="quizView" class="card hidden">
+      <div class="quiz-meta">
+        <strong id="activeTopicLabel">Topic</strong>
+        <span id="progressText">प्रश्न 1 / 10</span>
+        <span id="liveScore">सही: 0 | गलत: 0</span>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="quiz-body">
+        <div id="qSource" class="q-source hidden"></div>
+        <div id="qText" class="q-text"></div>
+        <div id="optionsContainer" class="options-grid"></div>
+        <div id="feedbackBox" class="feedback hidden"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <button id="btnRestartQuiz" class="btn-back">पुनः सुरु</button>
+        <button id="btnNextQuestion" class="btn-primary" disabled>अर्को प्रश्न →</button>
+      </div>
+    </section>
+
+    <!-- Result View -->
+    <section id="resultView" class="card hidden">
+      <div class="result-box">
+        <h2 style="margin-bottom: 14px;">नतिजा (Quiz Complete!)</h2>
+        <div class="score-circle">
+          <span id="finalPercent">0%</span>
+          <small id="finalFraction">0/0</small>
+        </div>
+        <p id="resultMessage" style="color: var(--muted); margin-bottom: 12px;"></p>
+        <div class="result-stats">
+          <div class="stat-pill" style="background: var(--success-bg); color: #166534;">सही: <span id="resCorrect">0</span></div>
+          <div class="stat-pill" style="background: var(--danger-bg); color: #991b1b;">गलत: <span id="resWrong">0</span></div>
+          <div class="stat-pill" style="background: #f1f5f9; color: #334155;">कुल: <span id="resTotal">0</span></div>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <button id="btnRetrySame" class="btn-teal">फेरी खेल्नुहोस्</button>
+          <button id="btnGoTopics" class="btn-primary">अर्को उपशीर्षक छान्नुहोस्</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Rupesh TSC License Practice
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase Config (sikshyama-nabinatam-chintan)
+    const firebaseConfig = {
+      apiKey: "AIzaSyC2ZVZNMv5IG-pc_59M0htjguGYOXNamas",
+      authDomain: "sikshyama-nabinatam-chintan.firebaseapp.com",
+      projectId: "sikshyama-nabinatam-chintan",
+      storageBucket: "sikshyama-nabinatam-chintan.firebasestorage.app",
+      messagingSenderId: "921148489568",
+      appId: "1:921148489568:web:ba2011718eb3ce9f666805",
+      measurementId: "G-G69TVXYFP4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allQuestions = [];
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let activeTitle = "";
+    let lastSelectedQuestions = [];
+
+    // DOM Elements
+    const loadingCard = document.getElementById("loadingCard");
+    const topicView = document.getElementById("topicView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const subtopicList = document.getElementById("subtopicList");
+    const btnBackToTopics = document.getElementById("btnBackToTopics");
+    const toggleIcon = document.getElementById("toggleIcon");
+
+    async function loadQuestions() {
+      try {
+        const snapshot = await getDocs(collection(db, "tsc_questions"));
+        allQuestions = [];
+        snapshot.forEach((doc) => {
+          allQuestions.push({ id: doc.id, ...doc.data() });
+        });
+
+        renderSubtopics();
+        loadingCard.classList.add("hidden");
+        topicView.classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        loadingCard.innerHTML = `<span style="color:#dc2626;">डाटा लोड गर्न सकिएन। कृपया इन्टरनेट वा Firestore Rules जाँच गर्नुहोस्।</span><br><small>${err.message}</small>`;
+      }
+    }
+
+    function renderSubtopics() {
+      // Dynamically group questions by their "subchapter" field from Firestore
+      const groupMap = new Map();
+      allQuestions.forEach((q) => {
+        const key = (q.subchapter && q.subchapter.trim()) ? q.subchapter.trim() : "अन्य (Other)";
+        if (!groupMap.has(key)) {
+          groupMap.set(key, []);
+        }
+        groupMap.get(key).push(q);
+      });
+
+      const subtopics = Array.from(groupMap.entries());
+
+      document.getElementById("totalBadge").textContent = `${allQuestions.length} प्रश्न`;
+      document.getElementById("chapterSummary").textContent = `Chapter 2 • ${subtopics.length} Sub-topics • जम्मा ${allQuestions.length} प्रश्न`;
+      subtopicList.innerHTML = "";
+
+      if (subtopics.length === 0) {
+        subtopicList.innerHTML = `<div style="text-align:center; color: var(--muted); padding: 14px;">हाल कुनै प्रश्न भेटिएन।</div>`;
+        return;
+      }
+
+      subtopics.forEach(([title, filtered], index) => {
+        const item = document.createElement("div");
+        item.className = `subtopic-item ${filtered.length === 0 ? "empty" : ""}`;
+        item.innerHTML = `
+          <div class="subtopic-title">${index + 1}. ${title}</div>
+          <div class="subtopic-count ${filtered.length > 0 ? "has-q" : ""}">${filtered.length} प्रश्न</div>
+        `;
+
+        if (filtered.length > 0) {
+          item.addEventListener("click", () => {
+            startQuiz(filtered, `${index + 1}. ${title}`);
+          });
+        }
+        subtopicList.appendChild(item);
+      });
+    }
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function startQuiz(questions, title) {
+      lastSelectedQuestions = questions;
+      currentQuiz = shuffle(questions);
+      activeTitle = title;
+      currentIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+
+      topicView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      btnBackToTopics.classList.remove("hidden");
+
+      document.getElementById("activeTopicLabel").textContent = title;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = currentQuiz[currentIndex];
+      const total = currentQuiz.length;
+
+      document.getElementById("progressText").textContent = `प्रश्न ${currentIndex + 1} / ${total}`;
+      document.getElementById("liveScore").textContent = `सही: ${correctCount} | गलत: ${wrongCount}`;
+      document.getElementById("progressBar").style.width = `${(currentIndex / total) * 100}%`;
+
+      const sourceEl = document.getElementById("qSource");
+      if (q.source) {
+        sourceEl.textContent = q.source;
+        sourceEl.classList.remove("hidden");
+      } else {
+        sourceEl.classList.add("hidden");
+      }
+
+      document.getElementById("qText").textContent = q.question || "";
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+      feedbackBox.textContent = "";
+
+      const btnNext = document.getElementById("btnNextQuestion");
+      btnNext.disabled = true;
+      btnNext.textContent = currentIndex === total - 1 ? "नतिजा हेर्नुहोस् →" : "अर्को प्रश्न →";
+
+      const optionKeys = ["A", "B", "C", "D"];
+      optionKeys.forEach((key) => {
+        if (q.options && q.options[key] !== undefined) {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.dataset.key = key;
+          btn.innerHTML = `<span class="option-key">${key}</span><span>${q.options[key]}</span>`;
+          btn.addEventListener("click", () => handleAnswer(key, q.correctAnswer, q.answerText, optionsContainer, feedbackBox, btnNext));
+          optionsContainer.appendChild(btn);
+        }
+      });
+    }
+
+    function handleAnswer(selectedKey, correctKeyRaw, answerText, container, feedbackBox, btnNext) {
+      const correctKey = String(correctKeyRaw || "").trim().charAt(0).toUpperCase();
+      const buttons = container.querySelectorAll(".option-btn");
+
+      buttons.forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.key === correctKey) {
+          b.classList.add("correct");
+        }
+      });
+
+      if (selectedKey === correctKey) {
+        correctCount++;
+        feedbackBox.textContent = "सही उत्तर! बधाई छ।";
+        feedbackBox.className = "feedback correct";
+      } else {
+        wrongCount++;
+        const selectedBtn = container.querySelector(`.option-btn[data-key="${selectedKey}"]`);
+        if (selectedBtn) selectedBtn.classList.add("wrong");
+        const extraText = answerText ? ` (${answerText})` : "";
+        feedbackBox.textContent = `गलत उत्तर! सही उत्तर: ${correctKey}${extraText}`;
+        feedbackBox.className = "feedback wrong";
+      }
+
+      document.getElementById("liveScore").textContent = `सही: ${correctCount} | गलत: ${wrongCount}`;
+      btnNext.disabled = false;
+    }
+
+    function showResult() {
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+
+      const total = currentQuiz.length;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById("finalPercent").textContent = `${percent}%`;
+      document.getElementById("finalFraction").textContent = `${correctCount}/${total}`;
+      document.getElementById("resCorrect").textContent = correctCount;
+      document.getElementById("resWrong").textContent = wrongCount;
+      document.getElementById("resTotal").textContent = total;
+
+      let msg = "राम्रो प्रयास! अझै अभ्यास गर्दै जानुहोस्।";
+      if (percent >= 80) msg = "उत्कृष्ट नतिजा! तपाईंको तयारी निकै राम्रो छ।";
+      else if (percent >= 50) msg = "राम्रो छ! गलत भएका प्रश्नहरू एकपटक दोहोर्‍याउनुहोस्।";
+      document.getElementById("resultMessage").textContent = msg;
+    }
+
+    // Event Listeners
+    document.getElementById("btnPracticeAll").addEventListener("click", () => {
+      if (allQuestions.length > 0) {
+        startQuiz(allQuestions, "३.२ शिक्षामा नवीनतम चिन्तन (All Questions)");
+      }
+    });
+
+    document.getElementById("btnToggleSubtopics").addEventListener("click", () => {
+      subtopicList.classList.toggle("hidden");
+      toggleIcon.textContent = subtopicList.classList.contains("hidden") ? "▼" : "▲";
+    });
+
+    document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      if (currentIndex < currentQuiz.length - 1) {
+        currentIndex++;
+        showQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    document.getElementById("btnRestartQuiz").addEventListener("click", () => {
+      startQuiz(lastSelectedQuestions, activeTitle);
+    });
+
+    document.getElementById("btnRetrySame").addEventListener("click", () => {
+      startQuiz(lastSelectedQuestions, activeTitle);
+    });
+
+    function goBackToTopics() {
+      quizView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      topicView.classList.remove("hidden");
+      btnBackToTopics.classList.add("hidden");
+    }
+
+    btnBackToTopics.addEventListener("click", goBackToTopics);
+    document.getElementById("btnGoTopics").addEventListener("click", goBackToTopics);
+
+    // Initialize
+    loadQuestions();
+  </script>
+</body>
+</html>
