@@ -166,51 +166,181 @@
       flex-shrink: 0;
     }
 
-    /* Button Grid */
-    .btn-grid {
+    /* Chapter Accordion Card */
+    .chapter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .chapter-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: none;
+      border-left: 5px solid var(--accent);
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: background-color 0.15s ease;
+    }
+
+    .chapter-toggle:hover {
+      background: var(--accent-light);
+    }
+
+    .chapter-toggle-info .btn-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .chapter-toggle-info .btn-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .chevron {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .chapter-card.open > .chapter-toggle .chevron {
+      transform: rotate(180deg);
+    }
+
+    .chapter-body {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .chapter-card.open > .chapter-body {
+      display: block;
+    }
+
+    /* Two main action buttons inside Chapter */
+    .chapter-actions {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
 
-    /* Practice Action Buttons */
-    .practice-btn {
+    /* Practice All Sub-button */
+    .practice-all-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .practice-all-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.3);
+    }
+
+    /* Practice Sub-topic Wise Toggle Button */
+    .subtopic-wise-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent);
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .subtopic-wise-btn:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.12);
+    }
+
+    .subtopic-wise-btn .sub-chevron {
+      font-size: 0.85rem;
+      transition: transform 0.2s ease;
+    }
+
+    .subtopic-wise-btn.open .sub-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Collapsible Sub-topics Wrapper */
+    .subtopics-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .subtopics-panel.open {
+      display: block;
+    }
+
+    /* Sub-topics Grid */
+    .subtopic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .subtopic-btn {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 13px 14px;
       text-decoration: none;
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
-    .practice-btn:hover {
+    .subtopic-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
-      border-color: var(--primary);
-    }
-
-    .practice-btn.chapter-btn {
-      border-left-color: var(--accent);
-    }
-
-    .practice-btn.chapter-btn:hover {
       border-color: var(--accent);
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
     }
 
-    .btn-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .btn-meta {
-      font-size: 0.82rem;
+    .subtopic-btn .sub-meta {
+      font-size: 0.76rem;
+      font-weight: 500;
       color: var(--muted);
     }
 
@@ -280,12 +410,11 @@
 
     <!-- =================================================
          SECTION 1: WHOLE SET PRACTICE
-         To add a new set, copy-paste one <a> block below.
     ================================================== -->
     <section id="sets-section" class="section">
       <div class="section-header">
         <h2>Whole Set Practice</h2>
-        <span class="badge" id="set-count">0 Sets</span>
+        <span class="badge">Full Sets</span>
       </div>
 
       <!-- Direct Link to playset.html -->
@@ -296,27 +425,10 @@
         </div>
         <span class="cta-arrow">&rarr;</span>
       </a>
-
-      <div class="btn-grid" id="sets-grid">
-        <!-- Set 1 -->
-        <a href="quiz.html?type=set&id=set1" class="practice-btn">
-          <span class="btn-title">Model Set 1</span>
-          <span class="btn-meta">Full Syllabus • 50 MCQs</span>
-        </a>
-
-        <!-- Set 2 -->
-        <a href="quiz.html?type=set&id=set2" class="practice-btn">
-          <span class="btn-title">Model Set 2</span>
-          <span class="btn-meta">Full Syllabus • 50 MCQs</span>
-        </a>
-
-        <!-- ADD NEW WHOLE SET BUTTONS HERE (turn by turn) -->
-      </div>
     </section>
 
     <!-- =================================================
          SECTION 2: CHAPTER-WISE PRACTICE
-         To add a new chapter, copy-paste one <a> block below.
     ================================================== -->
     <section id="chapters-section" class="section">
       <div class="section-header">
@@ -324,26 +436,107 @@
         <span class="badge chapter" id="chapter-count">0 Chapters</span>
       </div>
 
-      <div class="btn-grid" id="chapters-grid">
-        <!-- Chapter 1 -->
-        <a href="quiz.html?type=chapter&id=shiksha_ain" class="practice-btn chapter-btn">
-          <span class="btn-title">शिक्षा ऐन र नियमावली</span>
-          <span class="btn-meta">Chapter 1 • Education Act &amp; Rules</span>
-        </a>
+      <div id="chapters-list">
+        <!-- Chapter 1: नेपालको राष्ट्रिय शिक्षा प्रणाली -->
+        <div class="chapter-card">
+          <button
+            type="button"
+            class="chapter-toggle"
+            onclick="toggleChapter(this)"
+            aria-expanded="false"
+          >
+            <span class="chapter-toggle-info">
+              <span class="btn-title">३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली</span>
+              <span class="btn-meta">Chapter 1 • 11 Sub-topics</span>
+            </span>
+            <span class="chevron">&#9660;</span>
+          </button>
 
-        <!-- Chapter 2 -->
-        <a href="quiz.html?type=chapter&id=sambidhan" class="practice-btn chapter-btn">
-          <span class="btn-title">नेपालको संविधान</span>
-          <span class="btn-meta">Chapter 2 • Constitution of Nepal</span>
-        </a>
+          <div class="chapter-body">
+            <!-- Two primary sub-buttons -->
+            <div class="chapter-actions">
+              <a
+                href="quiz.html?type=chapter&id=nepal_sikshya_pranali_all"
+                class="practice-all-btn"
+              >
+                <span>Practice All</span>
+                <span>&rarr;</span>
+              </a>
 
-        <!-- Chapter 3 -->
-        <a href="quiz.html?type=chapter&id=sikshya_manobigyan" class="practice-btn chapter-btn">
-          <span class="btn-title">शैक्षिक मनोविज्ञान</span>
-          <span class="btn-meta">Chapter 3 • Educational Psychology</span>
-        </a>
+              <button
+                type="button"
+                class="subtopic-wise-btn"
+                onclick="toggleSubtopics(this)"
+                aria-expanded="false"
+              >
+                <span>Practice Sub-topic Wise</span>
+                <span class="sub-chevron">&#9660;</span>
+              </button>
+            </div>
 
-        <!-- ADD NEW CHAPTER BUTTONS HERE (turn by turn) -->
+            <!-- Sub-topics (shown when "Practice Sub-topic Wise" is clicked) -->
+            <div class="subtopics-panel">
+              <div class="subtopic-grid">
+                <a href="quiz.html?type=chapter&id=ch1_sambidhan_byabastha" class="subtopic-btn">
+                  <span>नेपालको संविधानमा शिक्षा सम्बन्धी व्यवस्था (मौलिक हक, राज्यका निर्देशक सिद्धान्त र नीतिहरु)</span>
+                  <span class="sub-meta">Sub-topic 1.1</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_shaikshik_itihas" class="subtopic-btn">
+                  <span>नेपालको शैक्षिक इतिहास</span>
+                  <span class="sub-meta">Sub-topic 1.2</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_vidyalaya_sanrachana" class="subtopic-btn">
+                  <span>विद्यालय शिक्षाको संरचना र प्रकार</span>
+                  <span class="sub-meta">Sub-topic 1.3</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_rashtriya_uddeshya" class="subtopic-btn">
+                  <span>शिक्षाका राष्ट्रिय उद्देश्य तथा तहगत सक्षमताहरू (माध्यमिक तह)</span>
+                  <span class="sub-meta">Sub-topic 1.4</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_shiksha_ain_niyamawali" class="subtopic-btn">
+                  <span>शिक्षा ऐन २०२८ (संशोधन सहित) तथा शिक्षा नियमावली २०५९</span>
+                  <span class="sub-meta">Sub-topic 1.5</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_tsc_niyamawali" class="subtopic-btn">
+                  <span>शिक्षक सेवा आयोग नियमावली २०५७</span>
+                  <span class="sub-meta">Sub-topic 1.6</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_anibarya_nishulka" class="subtopic-btn">
+                  <span>अनिवार्य तथा निःशुल्क शिक्षा ऐन, २०७५ तथा नियमावली, २०७७</span>
+                  <span class="sub-meta">Sub-topic 1.7</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_sthaniya_sarkar" class="subtopic-btn">
+                  <span>स्थानीय सरकार सञ्चालन ऐन, २०७४ (शिक्षासँग सम्बन्धित मात्र)</span>
+                  <span class="sub-meta">Sub-topic 1.8</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_rashtriya_shiksha_niti" class="subtopic-btn">
+                  <span>राष्ट्रिय शिक्षा नीति, २०७६ (विद्यालय शिक्षा सम्बन्धी)</span>
+                  <span class="sub-meta">Sub-topic 1.9</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_incheon_sdg" class="subtopic-btn">
+                  <span>इन्चोन घोषणा र दिगो विकास लक्ष्य कार्यढाँचा</span>
+                  <span class="sub-meta">Sub-topic 1.10</span>
+                </a>
+
+                <a href="quiz.html?type=chapter&id=ch1_sanghiya_byabasthapan" class="subtopic-btn">
+                  <span>सङ्घीय स्वरूपमा शिक्षाको व्यवस्थापन, सञ्चालन</span>
+                  <span class="sub-meta">Sub-topic 1.11</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADD NEW CHAPTER CARDS HERE -->
       </div>
     </section>
   </main>
@@ -366,12 +559,26 @@
     // Auto-update footer year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Auto-count buttons in each section as you add them
+    // Auto-count chapters
     function updateCounts() {
-      const setTotal = document.querySelectorAll("#sets-grid .practice-btn").length;
-      const chapterTotal = document.querySelectorAll("#chapters-grid .practice-btn").length;
-      document.getElementById("set-count").textContent = `${setTotal} ${setTotal === 1 ? "Set" : "Sets"}`;
+      const chapterTotal = document.querySelectorAll("#chapters-list .chapter-card").length;
       document.getElementById("chapter-count").textContent = `${chapterTotal} ${chapterTotal === 1 ? "Chapter" : "Chapters"}`;
+    }
+
+    // Expand / Collapse chapter card
+    function toggleChapter(btn) {
+      const card = btn.closest(".chapter-card");
+      const isOpen = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    // Expand / Collapse sub-topics panel inside a chapter
+    function toggleSubtopics(btn) {
+      const body = btn.closest(".chapter-body");
+      const panel = body.querySelector(".subtopics-panel");
+      const isOpen = panel.classList.toggle("open");
+      btn.classList.toggle("open", isOpen);
+      btn.setAttribute("aria-expanded", String(isOpen));
     }
 
     // Tab switcher
@@ -395,12 +602,10 @@
 
     /*
      * DATABASE CONNECTION NOTE:
-     * Each button passes ?type=set&id=... or ?type=chapter&id=... to quiz.html.
-     * In quiz.html, read those parameters using:
-     *   const params = new URLSearchParams(window.location.search);
-     *   const type = params.get("type"); // "set" or "chapter"
-     *   const id = params.get("id");     // e.g., "set1" or "shiksha_ain"
-     * Then query your Firestore collection using `type` and `id`.
+     * Each button passes ?type=chapter&id=... to quiz.html.
+     * For example:
+     *   Practice All -> ?type=chapter&id=nepal_sikshya_pranali_all
+     *   Sub-topic    -> ?type=chapter&id=ch1_sambidhan_byabastha
      */
   </script>
 </body>
