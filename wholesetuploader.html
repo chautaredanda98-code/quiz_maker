@@ -576,7 +576,7 @@
             <input type="file" id="file-input" accept=".txt,.json" class="hidden" />
           </div>
           <p class="hint">
-            Text format: Question (१. or 1.), options A. B. C. D., and <strong>सही उत्तर: A/B/C/D</strong>. Section headings (e.g. ३.१ ...) are automatically skipped.
+            Text format: Question (१. or 1.), options A./(A)/क./(क), and <strong>सही उत्तर: A/B/C/D or क/ख/ग/घ</strong>. Section headings (e.g. ३.१ ...) are automatically skipped.
           </p>
         </div>
 
@@ -914,19 +914,25 @@
       const lines = rawText.split(/\r?\n/);
       const questions = [];
       let current = null;
-      const letterToIndex = { A: 0, B: 1, C: 2, D: 3 };
+      const letterToIndex = {
+        A: 0, B: 1, C: 2, D: 3,
+        "क": 0, "ख": 1, "ग": 2, "घ": 3
+      };
 
       for (let rawLine of lines) {
         let line = rawLine.trim().replace(/^[•·\-\*]+\s*/, "").trim();
         if (!line) continue;
 
+        // Skip section headings like "३.१ ..."
         if (/^[०-९0-9]+\.[०-९0-9]+\s+/.test(line)) {
           continue;
         }
 
-        const ansMatch = line.match(/^(?:सही\s*उत्तर|उत्तर|Answer|Ans)\s*[:ः\-]?\s*([A-Da-d])\b/i);
+        // Match Answer: supports A, (A), A., A), क, (क), etc.
+        const ansMatch = line.match(/^(?:सही\s*उत्तर|उत्तर|Answer|Ans)\s*[:ः\-]?\s*\(?\s*([A-Da-dकखगघ])\s*[\.\)]?/i);
         if (ansMatch && current) {
-          const idx = letterToIndex[ansMatch[1].toUpperCase()];
+          const key = /[A-Da-d]/.test(ansMatch[1]) ? ansMatch[1].toUpperCase() : ansMatch[1];
+          const idx = letterToIndex[key];
           current.correctIndex = idx;
           current.correctOption = OPTION_LABELS[idx];
           current.correctAnswer = current.options[idx] || "";
@@ -935,10 +941,19 @@
           continue;
         }
 
-        const optMatch = line.match(/^([A-Da-d])[\.\)]\s*(.+)$/);
+        // Match Options: supports A., A), (A), क., क), (क)
+        const optMatch = line.match(/^\(?\s*([A-Da-dकखगघ])\s*[\.\)]\s*(.+)$/);
         if (optMatch && current) {
-          const idx = letterToIndex[optMatch[1].toUpperCase()];
+          const key = /[A-Da-d]/.test(optMatch[1]) ? optMatch[1].toUpperCase() : optMatch[1];
+          const idx = letterToIndex[key];
           current.options[idx] = optMatch[2].trim();
+          continue;
+        }
+
+        // Handle multi-line questions before options start
+        const isNumberedQuestion = /^[०-९0-9]+[\.\)]\s*/.test(line);
+        if (current && !isNumberedQuestion && current.options.every(o => !o)) {
+          current.question += " " + line;
           continue;
         }
 
