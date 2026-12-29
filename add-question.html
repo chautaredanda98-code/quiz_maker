@@ -146,6 +146,15 @@
       color: #115e59;
     }
 
+    .chapter-subtopics {
+      width: 100%;
+      margin-top: 8px;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: #0f766e;
+      line-height: 1.5;
+    }
+
     .btn-accent {
       display: inline-block;
       text-decoration: none;
@@ -459,6 +468,22 @@
         <a href="firstchapter/firstchapterupload.html" class="btn-accent">Open First Chapter Uploader &rarr;</a>
       </div>
 
+      <!-- Quick Button to Second Chapter Uploader when selected -->
+      <div class="wholeset-banner hidden" id="secondchapter-banner">
+        <span>Opening uploader for <strong>३.२. शिक्षामा नवीनतम चिन्तन</strong>. Click below if it doesn't open automatically.</span>
+        <a href="firstchapter/secondchapterupload.html" class="btn-accent">Open Second Chapter Uploader &rarr;</a>
+        <ul class="chapter-subtopics">
+          <li>समावेशी शिक्षा</li>
+          <li>बालमैत्री शिक्षाको अवधारणा र प्रयास</li>
+          <li>सामाजिक न्याय र शिक्षामा समावेशीकरण</li>
+          <li>शिक्षामा लैङ्गिक समता, समानता र महिला शिक्षा</li>
+          <li>अनौपचारिक शिक्षा (साक्षरता शिक्षा, डिजिटल साक्षरता, वैकल्पिक तथा निरन्तर शिक्षा) र खुला तथा दूर शिक्षा</li>
+          <li>प्राविधिक तथा व्यावसायिक शिक्षा र रोजगारमूलक शिक्षा</li>
+          <li>जीवनोपयोगी सिप (life skill) र सामान्य व्यावसायिक सिप (soft skills)</li>
+          <li>शिक्षामा द्वन्द्व तथा तनाव व्यवस्थापन, स्वव्यवस्थापन, सङ्कटमा शिक्षा व्यवस्थापन र सिकाइ</li>
+        </ul>
+      </div>
+
       <!-- Optional Custom ID Input -->
       <div class="form-group hidden" id="custom-id-group">
         <label for="custom-id">Custom Set / Chapter ID</label>
@@ -589,6 +614,7 @@
       chapter: [
         { id: "shiksha_ain", label: "शिक्षा ऐन र नियमावली (shiksha_ain)" },
         { id: "nepalko_rastriya_sikhya_pranali", label: "नेपालको राष्ट्रिय शिक्षा प्रणाली (nepalko_rastriya_sikhya_pranali)" },
+        { id: "shikshyama_nabintam_chintan", label: "३.२. शिक्षामा नवीनतम चिन्तन (shikshyama_nabintam_chintan)" },
         { id: "sambidhan", label: "नेपालको संविधान (sambidhan)" },
         { id: "sikshya_manobigyan", label: "शैक्षिक मनोविज्ञान (sikshya_manobigyan)" },
         { id: "__custom__", label: "+ Enter Custom Chapter ID..." }
@@ -601,6 +627,7 @@
     const targetSelect = document.getElementById("target-id");
     const wholesetBanner = document.getElementById("wholeset-banner");
     const firstChapterBanner = document.getElementById("firstchapter-banner");
+    const secondChapterBanner = document.getElementById("secondchapter-banner");
     const customGroup = document.getElementById("custom-id-group");
     const customInput = document.getElementById("custom-id");
     const singleForm = document.getElementById("single-form");
@@ -628,6 +655,7 @@
         .join("");
       wholesetBanner.classList.toggle("hidden", typeSelect.value !== "set");
       firstChapterBanner.classList.add("hidden");
+      secondChapterBanner.classList.add("hidden");
       toggleCustomInput();
     }
 
@@ -640,6 +668,11 @@
         typeSelect.value === "chapter" &&
         targetSelect.value === "nepalko_rastriya_sikhya_pranali";
       firstChapterBanner.classList.toggle("hidden", !isFirstChapter);
+
+      const isSecondChapter =
+        typeSelect.value === "chapter" &&
+        targetSelect.value === "shikshyama_nabintam_chintan";
+      secondChapterBanner.classList.toggle("hidden", !isSecondChapter);
     }
 
     function getSelectedTargetId() {
@@ -768,14 +801,15 @@
 
     typeSelect.addEventListener("change", populateTargets);
 
-    // Redirect when "नेपालको राष्ट्रिय शिक्षा प्रणाली" is selected
+    // Redirect when Chapter 1 or Chapter 2 is selected
     targetSelect.addEventListener("change", () => {
       toggleCustomInput();
-      if (
-        typeSelect.value === "chapter" &&
-        targetSelect.value === "nepalko_rastriya_sikhya_pranali"
-      ) {
-        window.location.href = "firstchapter/firstchapterupload.html";
+      if (typeSelect.value === "chapter") {
+        if (targetSelect.value === "nepalko_rastriya_sikhya_pranali") {
+          window.location.href = "firstchapter/firstchapterupload.html";
+        } else if (targetSelect.value === "shikshyama_nabintam_chintan") {
+          window.location.href = "firstchapter/secondchapterupload.html";
+        }
       }
     });
 
