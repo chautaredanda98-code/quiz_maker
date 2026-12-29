@@ -4,344 +4,524 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rupesh TSC License Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e40af;
-      --primary-light: #eff6ff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: rgba(37, 99, 235, 0.1);
       --accent: #0f766e;
-      --accent-light: #f0fdfa;
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --accent-bright: #14b8a6;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --bg: #f1f5f9;
+      --surface: #ffffff;
       --text: #0f172a;
+      --text-secondary: #475569;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 12px;
+      --border: rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(30, 58, 138, 0.18);
+      --radius: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: var(--bg);
+      font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.09) 0px, transparent 50%),
+        radial-gradient(at 100% 15%, rgba(20, 184, 166, 0.09) 0px, transparent 45%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    /* Keyframe Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) scale(1.04);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%) skewX(-18deg);
+      }
+      100% {
+        transform: translateX(220%) skewX(-18deg);
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.45), 0 10px 24px rgba(29, 78, 216, 0.35);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(29, 78, 216, 0), 0 10px 24px rgba(29, 78, 216, 0.35);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(29, 78, 216, 0), 0 10px 24px rgba(29, 78, 216, 0.35);
+      }
+    }
+
+    /* Hero Header */
     header {
-      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
       color: #ffffff;
-      padding: 28px 20px 24px;
+      padding: 44px 20px 58px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    header::before {
+      width: 280px;
+      height: 280px;
+      top: -110px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.28), transparent 70%);
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    header::after {
+      width: 320px;
+      height: 320px;
+      bottom: -140px;
+      right: -90px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24), transparent 70%);
+      animation: floatSlow 9s ease-in-out infinite reverse;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      animation: fadeUp 0.65s var(--ease) both;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #e0f2fe;
+      margin-bottom: 14px;
+    }
+
+    .header-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 8px #2dd4bf;
     }
 
     header h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     header p {
-      margin-top: 6px;
-      font-size: 0.95rem;
-      color: #dbeafe;
+      margin-top: 10px;
+      font-size: clamp(0.92rem, 2vw, 1.05rem);
+      color: #cbd5e1;
+      font-weight: 400;
     }
 
-    /* Main Container */
+    /* Main Layout */
     main {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 16px 80px;
+      max-width: 1040px;
+      margin: -30px auto 0;
+      padding: 0 18px 96px;
       flex: 1;
     }
 
-    /* Filter Tabs */
-    .tabs {
+    /* Animated Segmented Filter Tabs */
+    .tabs-wrap {
       display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-      background: #e2e8f0;
+      justify-content: center;
+      margin-bottom: 28px;
+      animation: fadeUp 0.65s var(--ease) 0.08s both;
+    }
+
+    .tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 3);
+      height: calc(100% - 10px);
       border-radius: 10px;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: transform 0.36s var(--ease);
+      z-index: 0;
     }
 
     .tab-btn {
-      flex: 1;
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.92rem;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: color 0.28s var(--ease);
+      -webkit-tap-highlight-color: transparent;
     }
 
     .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      color: #ffffff;
     }
 
-    /* Section Styling */
+    /* Sections */
     .section {
-      margin-bottom: 28px;
+      margin-bottom: 34px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.32s var(--ease), transform 0.32s var(--ease);
+    }
+
+    .section.entering {
+      animation: fadeUp 0.42s var(--ease) both;
+    }
+
+    .section.hidden {
+      display: none;
     }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--border);
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .section-icon.teal {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .section-header h2 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text);
     }
 
     .badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--primary-light);
+      background: var(--surface);
       color: var(--primary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
     }
 
     .badge.chapter {
-      background: var(--accent-light);
       color: var(--accent);
     }
 
-    /* Featured Whole Set CTA Button */
+    /* Featured Whole Set Card */
     .whole-set-cta {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(135deg, #1e40af, #2563eb);
+      gap: 18px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
       color: #ffffff;
       text-decoration: none;
-      padding: 16px 20px;
+      padding: 24px 26px;
       border-radius: var(--radius);
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.22);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+      animation: fadeUp 0.65s var(--ease) 0.14s both;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .whole-set-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      pointer-events: none;
     }
 
     .whole-set-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(30, 64, 175, 0.32);
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px rgba(30, 58, 138, 0.28);
     }
 
-    .whole-set-cta .cta-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: block;
+    .whole-set-cta:hover::after {
+      animation: shimmer 0.9s var(--ease);
     }
 
-    .whole-set-cta .cta-sub {
-      font-size: 0.84rem;
-      color: #dbeafe;
-      margin-top: 2px;
-      display: block;
+    .whole-set-cta:active {
+      transform: translateY(-1px) scale(0.99);
     }
 
-    .whole-set-cta .cta-arrow {
-      font-size: 1.3rem;
-      font-weight: 700;
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
 
-    /* Chapter Accordion Card */
+    .cta-title {
+      font-size: clamp(1.08rem, 2.2vw, 1.25rem);
+      font-weight: 700;
+      display: block;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-sub {
+      font-size: 0.88rem;
+      color: #dbeafe;
+      margin-top: 4px;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .cta-arrow-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease), background-color 0.3s var(--ease);
+    }
+
+    .whole-set-cta:hover .cta-arrow-circle {
+      transform: translateX(5px);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Responsive Chapters Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* Chapter Card */
     .chapter-card {
-      background: var(--card);
+      position: relative;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.32s var(--ease);
+      animation: fadeUp 0.65s var(--ease) 0.22s both;
     }
 
-    .chapter-toggle {
-      width: 100%;
+    .chapter-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, #0f766e, #14b8a6);
+      transition: width 0.28s var(--ease);
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(15, 118, 110, 0.28);
+      box-shadow: var(--shadow-md);
+    }
+
+    .chapter-card:hover::before {
+      width: 7px;
+    }
+
+    .chapter-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .chapter-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: none;
-      border-left: 5px solid var(--accent);
-      padding: 16px 18px;
-      text-align: left;
-      cursor: pointer;
+      gap: 16px;
+      padding: 20px 22px 20px 26px;
+      text-decoration: none;
       color: var(--text);
-      transition: background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .chapter-toggle:hover {
-      background: var(--accent-light);
+    .chapter-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
-    .chapter-toggle-info .btn-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: block;
-    }
-
-    .chapter-toggle-info .btn-meta {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 3px;
-      display: block;
-    }
-
-    .chevron {
-      font-size: 1rem;
-      font-weight: 700;
+    .chapter-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--accent-soft);
       color: var(--accent);
-      transition: transform 0.2s ease;
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
+      transition: transform 0.3s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
     }
 
-    .chapter-card.open > .chapter-toggle .chevron {
-      transform: rotate(180deg);
-    }
-
-    .chapter-body {
-      display: none;
-      padding: 14px 16px 16px;
-      border-top: 1px solid var(--border);
-      background: #f8fafc;
-    }
-
-    .chapter-card.open > .chapter-body {
-      display: block;
-    }
-
-    /* Two main action buttons inside Chapter */
-    .chapter-actions {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    /* Practice All Sub-button */
-    .practice-all-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0f766e, #0d9488);
+    .chapter-card:hover .chapter-num {
+      background: var(--accent);
       color: #ffffff;
-      text-decoration: none;
+      transform: scale(1.06);
+    }
+
+    .chapter-info {
+      min-width: 0;
+    }
+
+    .btn-title {
+      font-size: 1.06rem;
       font-weight: 700;
-      font-size: 0.96rem;
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .practice-all-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.3);
-    }
-
-    /* Practice Sub-topic Wise Toggle Button */
-    .subtopic-wise-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      border: 1.5px solid var(--accent);
-      background: #ffffff;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.96rem;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .subtopic-wise-btn:hover {
-      background: var(--accent-light);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.12);
-    }
-
-    .subtopic-wise-btn .sub-chevron {
-      font-size: 0.85rem;
-      transition: transform 0.2s ease;
-    }
-
-    .subtopic-wise-btn.open .sub-chevron {
-      transform: rotate(180deg);
-    }
-
-    /* Collapsible Sub-topics Wrapper */
-    .subtopics-panel {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .subtopics-panel.open {
-      display: block;
-    }
-
-    /* Sub-topics Grid */
-    .subtopic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 10px;
-    }
-
-    .subtopic-btn {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 5px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 13px 14px;
-      text-decoration: none;
       color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.4;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: block;
+      line-height: 1.35;
     }
 
-    .subtopic-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .subtopic-btn .sub-meta {
-      font-size: 0.76rem;
-      font-weight: 500;
+    .btn-meta {
+      font-size: 0.83rem;
       color: var(--muted);
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+
+    .chapter-card:hover .chapter-arrow {
+      background: var(--accent-soft);
+      transform: translateX(4px);
     }
 
     /* Floating Add (+) Button */
@@ -349,63 +529,124 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       border: none;
-      background: var(--primary);
+      background: linear-gradient(135deg, #1e40af, #2563eb);
       color: #ffffff;
-      font-size: 2rem;
-      font-weight: 400;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(30, 64, 175, 0.35);
-      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      animation: pulseRing 2.8s ease-out infinite;
+      transition: transform 0.28s var(--ease), background 0.28s var(--ease);
       z-index: 1000;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .fab-add:hover {
-      background: #1d4ed8;
-      transform: scale(1.06);
-      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.45);
+      transform: scale(1.08) rotate(90deg);
+      animation: none;
+      box-shadow: 0 14px 28px rgba(30, 64, 175, 0.42);
     }
 
     .fab-add:active {
-      transform: scale(0.96);
-    }
-
-    /* Utility */
-    .hidden {
-      display: none;
+      transform: scale(0.95) rotate(90deg);
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding: 16px;
+      padding: 20px 16px;
       font-size: 0.85rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Desktop & Tablet Enhancements */
+    @media (min-width: 720px) {
+      header {
+        padding: 56px 24px 72px;
+      }
+
+      main {
+        margin-top: -36px;
+        padding: 0 24px 104px;
+      }
+
+      .chapters-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .whole-set-cta {
+        padding: 28px 32px;
+      }
+    }
+
+    /* Small Phone Refinements */
+    @media (max-width: 480px) {
+      .whole-set-cta {
+        padding: 20px 18px;
+      }
+
+      .cta-icon-box {
+        width: 44px;
+        height: 44px;
+      }
+
+      .chapter-link {
+        padding: 18px 16px 18px 20px;
+      }
+
+      .chapter-num {
+        width: 40px;
+        height: 40px;
+        font-size: 0.88rem;
+      }
+
+      .fab-add {
+        bottom: 18px;
+        right: 18px;
+        width: 54px;
+        height: 54px;
+      }
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Rupesh TSC License Practice</h1>
-    <p>Whole Model Sets &amp; Chapter-Wise MCQ Practice Portal</p>
+    <div class="header-inner">
+      <div class="header-pill">
+        <span class="header-pill-dot"></span>
+        <span>TSC License Exam Portal</span>
+      </div>
+      <h1>Rupesh TSC License Practice</h1>
+      <p>Whole Model Sets &amp; Chapter-Wise MCQ Practice</p>
+    </div>
   </header>
 
   <main>
-    <!-- Category Switcher -->
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" onclick="filterView('all', this)">All</button>
-      <button class="tab-btn" onclick="filterView('sets', this)">Whole Sets</button>
-      <button class="tab-btn" onclick="filterView('chapters', this)">Chapter-Wise</button>
+    <!-- Sliding Category Switcher -->
+    <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="Practice mode filter">
+        <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+        <button class="tab-btn active" role="tab" aria-selected="true" onclick="filterView('all', 0, this)">All</button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="filterView('sets', 1, this)">Whole Sets</button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="filterView('chapters', 2, this)">Chapter-Wise</button>
+      </div>
     </div>
 
     <!-- =================================================
@@ -413,17 +654,38 @@
     ================================================== -->
     <section id="sets-section" class="section">
       <div class="section-header">
-        <h2>Whole Set Practice</h2>
+        <div class="section-title-group">
+          <div class="section-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <h2>Whole Set Practice</h2>
+        </div>
         <span class="badge">Full Sets</span>
       </div>
 
-      <!-- Direct Link to playset.html -->
       <a href="playset.html" class="whole-set-cta">
-        <div>
-          <span class="cta-title">Practice Whole Set</span>
-          <span class="cta-sub">Open all uploaded full-syllabus model sets</span>
+        <div class="cta-left">
+          <div class="cta-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <div>
+            <span class="cta-title">Practice Whole Set</span>
+            <span class="cta-sub">Open all uploaded full-syllabus model sets</span>
+          </div>
         </div>
-        <span class="cta-arrow">&rarr;</span>
+        <div class="cta-arrow-circle" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
       </a>
     </section>
 
@@ -432,111 +694,38 @@
     ================================================== -->
     <section id="chapters-section" class="section">
       <div class="section-header">
-        <h2>Chapter-Wise Practice</h2>
-        <span class="badge chapter" id="chapter-count">0 Chapters</span>
+        <div class="section-title-group">
+          <div class="section-icon teal" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h2>Chapter-Wise Practice</h2>
+        </div>
+        <span class="badge chapter" id="chapter-count">1 Chapter</span>
       </div>
 
-      <div id="chapters-list">
-        <!-- Chapter 1: नेपालको राष्ट्रिय शिक्षा प्रणाली -->
+      <div id="chapters-list" class="chapters-grid">
+        <!-- Chapter 1: Direct Link to playchapter1.html -->
         <div class="chapter-card">
-          <button
-            type="button"
-            class="chapter-toggle"
-            onclick="toggleChapter(this)"
-            aria-expanded="false"
-          >
-            <span class="chapter-toggle-info">
-              <span class="btn-title">३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली</span>
-              <span class="btn-meta">Chapter 1 • 11 Sub-topics</span>
-            </span>
-            <span class="chevron">&#9660;</span>
-          </button>
-
-          <div class="chapter-body">
-            <!-- Two primary sub-buttons -->
-            <div class="chapter-actions">
-              <a
-                href="quiz.html?type=chapter&id=nepal_sikshya_pranali_all"
-                class="practice-all-btn"
-              >
-                <span>Practice All</span>
-                <span>&rarr;</span>
-              </a>
-
-              <button
-                type="button"
-                class="subtopic-wise-btn"
-                onclick="toggleSubtopics(this)"
-                aria-expanded="false"
-              >
-                <span>Practice Sub-topic Wise</span>
-                <span class="sub-chevron">&#9660;</span>
-              </button>
-            </div>
-
-            <!-- Sub-topics (shown when "Practice Sub-topic Wise" is clicked) -->
-            <div class="subtopics-panel">
-              <div class="subtopic-grid">
-                <a href="quiz.html?type=chapter&id=ch1_sambidhan_byabastha" class="subtopic-btn">
-                  <span>नेपालको संविधानमा शिक्षा सम्बन्धी व्यवस्था (मौलिक हक, राज्यका निर्देशक सिद्धान्त र नीतिहरु)</span>
-                  <span class="sub-meta">Sub-topic 1.1</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_shaikshik_itihas" class="subtopic-btn">
-                  <span>नेपालको शैक्षिक इतिहास</span>
-                  <span class="sub-meta">Sub-topic 1.2</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_vidyalaya_sanrachana" class="subtopic-btn">
-                  <span>विद्यालय शिक्षाको संरचना र प्रकार</span>
-                  <span class="sub-meta">Sub-topic 1.3</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_rashtriya_uddeshya" class="subtopic-btn">
-                  <span>शिक्षाका राष्ट्रिय उद्देश्य तथा तहगत सक्षमताहरू (माध्यमिक तह)</span>
-                  <span class="sub-meta">Sub-topic 1.4</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_shiksha_ain_niyamawali" class="subtopic-btn">
-                  <span>शिक्षा ऐन २०२८ (संशोधन सहित) तथा शिक्षा नियमावली २०५९</span>
-                  <span class="sub-meta">Sub-topic 1.5</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_tsc_niyamawali" class="subtopic-btn">
-                  <span>शिक्षक सेवा आयोग नियमावली २०५७</span>
-                  <span class="sub-meta">Sub-topic 1.6</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_anibarya_nishulka" class="subtopic-btn">
-                  <span>अनिवार्य तथा निःशुल्क शिक्षा ऐन, २०७५ तथा नियमावली, २०७७</span>
-                  <span class="sub-meta">Sub-topic 1.7</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_sthaniya_sarkar" class="subtopic-btn">
-                  <span>स्थानीय सरकार सञ्चालन ऐन, २०७४ (शिक्षासँग सम्बन्धित मात्र)</span>
-                  <span class="sub-meta">Sub-topic 1.8</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_rashtriya_shiksha_niti" class="subtopic-btn">
-                  <span>राष्ट्रिय शिक्षा नीति, २०७६ (विद्यालय शिक्षा सम्बन्धी)</span>
-                  <span class="sub-meta">Sub-topic 1.9</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_incheon_sdg" class="subtopic-btn">
-                  <span>इन्चोन घोषणा र दिगो विकास लक्ष्य कार्यढाँचा</span>
-                  <span class="sub-meta">Sub-topic 1.10</span>
-                </a>
-
-                <a href="quiz.html?type=chapter&id=ch1_sanghiya_byabasthapan" class="subtopic-btn">
-                  <span>सङ्घीय स्वरूपमा शिक्षाको व्यवस्थापन, सञ्चालन</span>
-                  <span class="sub-meta">Sub-topic 1.11</span>
-                </a>
+          <a href="playchapter1.html" class="chapter-link">
+            <div class="chapter-left">
+              <div class="chapter-num">३.१</div>
+              <div class="chapter-info">
+                <span class="btn-title">३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली</span>
+                <span class="btn-meta">Chapter 1 &bull; 11 Sub-topics</span>
               </div>
             </div>
-          </div>
+            <div class="chapter-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </a>
         </div>
 
-        <!-- ADD NEW CHAPTER CARDS HERE -->
+        <!-- ADD NEW CHAPTER CARDS HERE (They will automatically arrange into 2 columns on computer & 1 column on mobile) -->
       </div>
     </section>
   </main>
@@ -549,7 +738,12 @@
     title="Add Question to Database"
     aria-label="Add Question to Database"
     onclick="openAddQuestion()"
-  >+</button>
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
 
   <footer>
     &copy; <span id="year"></span> Rupesh TSC License Practice
@@ -562,35 +756,38 @@
     // Auto-count chapters
     function updateCounts() {
       const chapterTotal = document.querySelectorAll("#chapters-list .chapter-card").length;
-      document.getElementById("chapter-count").textContent = `${chapterTotal} ${chapterTotal === 1 ? "Chapter" : "Chapters"}`;
+      document.getElementById("chapter-count").textContent =
+        `${chapterTotal} ${chapterTotal === 1 ? "Chapter" : "Chapters"}`;
     }
 
-    // Expand / Collapse chapter card
-    function toggleChapter(btn) {
-      const card = btn.closest(".chapter-card");
-      const isOpen = card.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(isOpen));
-    }
-
-    // Expand / Collapse sub-topics panel inside a chapter
-    function toggleSubtopics(btn) {
-      const body = btn.closest(".chapter-body");
-      const panel = body.querySelector(".subtopics-panel");
-      const isOpen = panel.classList.toggle("open");
-      btn.classList.toggle("open", isOpen);
-      btn.setAttribute("aria-expanded", String(isOpen));
-    }
-
-    // Tab switcher
-    function filterView(view, clickedBtn) {
-      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    // Smooth sliding tab switcher with section entrance animation
+    function filterView(view, index, clickedBtn) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-selected", "false");
+      });
       clickedBtn.classList.add("active");
+      clickedBtn.setAttribute("aria-selected", "true");
+
+      // Slide the pill indicator
+      document.getElementById("tab-indicator").style.transform = `translateX(${index * 100}%)`;
 
       const setsSec = document.getElementById("sets-section");
       const chapSec = document.getElementById("chapters-section");
 
-      setsSec.classList.toggle("hidden", view === "chapters");
-      chapSec.classList.toggle("hidden", view === "sets");
+      const showSets = view !== "chapters";
+      const showChaps = view !== "sets";
+
+      setsSec.classList.toggle("hidden", !showSets);
+      chapSec.classList.toggle("hidden", !showChaps);
+
+      // Re-trigger smooth fade-up animation
+      [showSets ? setsSec : null, showChaps ? chapSec : null].forEach(sec => {
+        if (!sec) return;
+        sec.classList.remove("entering");
+        void sec.offsetWidth;
+        sec.classList.add("entering");
+      });
     }
 
     // Open add-question.html when the + button is clicked
@@ -599,14 +796,6 @@
     }
 
     updateCounts();
-
-    /*
-     * DATABASE CONNECTION NOTE:
-     * Each button passes ?type=chapter&id=... to quiz.html.
-     * For example:
-     *   Practice All -> ?type=chapter&id=nepal_sikshya_pranali_all
-     *   Sub-topic    -> ?type=chapter&id=ch1_sambidhan_byabastha
-     */
   </script>
 </body>
 </html>
