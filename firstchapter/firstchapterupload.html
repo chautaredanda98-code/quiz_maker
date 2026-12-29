@@ -1,1 +1,564 @@
-hello
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSC Chapter 1 - Question Uploader</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    header h1 { font-size: 1.3rem; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+    .hidden { display: none; }
+
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin: 12px 0 6px; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 220px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .btn-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    button.btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+    }
+    button.btn:hover { background: var(--primary-dark); }
+    button.btn-success { background: var(--success); }
+    button.btn-secondary { background: #64748b; }
+    button.btn-danger { background: var(--danger); padding: 6px 10px; font-size: 0.8rem; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.ok { background: #dcfce7; color: #166534; }
+    .status.err { background: #fee2e2; color: #991b1b; }
+    .status.info { background: #dbeafe; color: #1e40af; }
+
+    .preview-item, .saved-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .badge.ans { background: #dcfce7; color: #166534; font-weight: 600; }
+    .opts { margin: 6px 0; padding-left: 18px; font-size: 0.9rem; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली — Question Uploader</h1>
+      <p>Firebase Project: <strong>chapter1-sikshya-pranali</strong> | Collection: <strong>tsc_questions</strong></p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="bulk">📋 Bulk Paste Upload (एकैचोटि अपलोड)</button>
+      <button class="tab-btn" data-tab="single">➕ Single Question (एउटा प्रश्न)</button>
+      <button class="tab-btn" data-tab="view">📚 View Saved Questions</button>
+    </div>
+
+    <!-- TAB 1: BULK PASTE -->
+    <div id="tab-bulk" class="card">
+      <label for="bulkChapter">Chapter Name (अध्यायको नाम)</label>
+      <input type="text" id="bulkChapter" value="३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली" />
+
+      <label for="bulkSubchapter">Default Subchapter (हेडिङ नमिलेमा यो छानिन्छ / Auto-detect enabled)</label>
+      <select id="bulkSubchapter"></select>
+
+      <label for="bulkText">Paste Your Questions Here (सबै प्रश्नहरू यहाँ पेस्ट गर्नुहोस्)</label>
+      <textarea id="bulkText" placeholder="१. नेपालको संविधानमा शिक्षा सम्बन्धी व्यवस्था...
+१. प्रश्न यहाँ ... (सेट १, प्र. १)
+- A. विकल्प क
+- B. विकल्प ख
+- C. विकल्प ग
+- D. विकल्प घ
+- उत्तर: D"></textarea>
+
+      <p class="small">
+        नोट: यदि तपाईंले १. देखि ११. सम्मका उपशीर्षकसहित सबै प्रश्न एकैचोटि पेस्ट गर्नुभयो भने यसले हरेक उपशीर्षक स्वतः छुट्याएर सेभ गर्छ।
+      </p>
+
+      <div class="btn-row">
+        <button class="btn" id="btnParse">🔍 Preview Questions (जाँच गर्नुहोस्)</button>
+        <button class="btn btn-success" id="btnUploadBulk" disabled>☁️ Upload All to Database</button>
+      </div>
+      <div id="bulkStatus" class="status"></div>
+      <div id="previewContainer"></div>
+    </div>
+
+    <!-- TAB 2: SINGLE QUESTION -->
+    <div id="tab-single" class="card hidden">
+      <form id="singleForm">
+        <label for="sChapter">Chapter Name (अध्यायको नाम)</label>
+        <input type="text" id="sChapter" value="३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली" required />
+
+        <label for="sSubchapter">Subchapter Name (उपशीर्षक - 11 Subtopics)</label>
+        <select id="sSubchapter" required></select>
+
+        <label for="sQuestion">Question (प्रश्न)</label>
+        <textarea id="sQuestion" style="min-height:90px;" required placeholder="प्रश्न लेख्नुहोस्..."></textarea>
+
+        <div class="grid-2">
+          <div>
+            <label for="optA">Option A</label>
+            <input type="text" id="optA" required />
+          </div>
+          <div>
+            <label for="optB">Option B</label>
+            <input type="text" id="optB" required />
+          </div>
+          <div>
+            <label for="optC">Option C</label>
+            <input type="text" id="optC" required />
+          </div>
+          <div>
+            <label for="optD">Option D</label>
+            <input type="text" id="optD" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="correctAns">Correct Answer (सही उत्तर)</label>
+            <select id="correctAns" required>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+          <div>
+            <label for="sourceNote">Source / Set Tag (वैकल्पिक, जस्तै: सेट १, प्र. १)</label>
+            <input type="text" id="sourceNote" placeholder="सेट १, प्र. १ / TikTok 01, प्र. १" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-success">💾 Save Question to Database</button>
+        </div>
+      </form>
+      <div id="singleStatus" class="status"></div>
+    </div>
+
+    <!-- TAB 3: VIEW SAVED -->
+    <div id="tab-view" class="card hidden">
+      <div class="grid-2">
+        <div>
+          <label for="filterSubchapter">Filter by Subchapter</label>
+          <select id="filterSubchapter">
+            <option value="ALL">-- All 11 Subtopics --</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn" id="btnRefresh" style="width:100%;">🔄 Load Saved Questions</button>
+        </div>
+      </div>
+      <div id="viewStatus" class="status"></div>
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Your Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyC_XIBWluQ5yKnBMKCFE4IKZCk6S1Esq2M",
+      authDomain: "chapter1-sikshya-pranali.firebaseapp.com",
+      projectId: "chapter1-sikshya-pranali",
+      storageBucket: "chapter1-sikshya-pranali.firebasestorage.app",
+      messagingSenderId: "557141141748",
+      appId: "1:557141141748:web:648c333168f4bac16fd6a1",
+      measurementId: "G-KZSRY798JV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const COLLECTION_NAME = "tsc_questions";
+
+    // Exact 11 Subtopics from your syllabus image
+    const SUBTOPICS = [
+      { no: 1, name: "नेपालको संविधानमा शिक्षा सम्बन्धी व्यवस्था (मौलिक हक, राज्यका निर्देशक सिद्धान्त र नीतिहरु)" },
+      { no: 2, name: "नेपालको शैक्षिक इतिहास" },
+      { no: 3, name: "विद्यालय शिक्षाको संरचना र प्रकार" },
+      { no: 4, name: "शिक्षाका राष्ट्रिय उद्देश्य तथा तहगत सक्षमताहरू (माध्यमिक तह)" },
+      { no: 5, name: "शिक्षा ऐन २०२८ (संशोधन सहित) तथा शिक्षा नियमावली २०५९" },
+      { no: 6, name: "शिक्षक सेवा आयोग नियमावली २०५७" },
+      { no: 7, name: "अनिवार्य तथा निःशुल्क शिक्षा ऐन, २०७५ तथा नियमावली, २०७७" },
+      { no: 8, name: "स्थानीय सरकार सञ्चालन ऐन, २०७४ (शिक्षासँग सम्बन्धित मात्र)" },
+      { no: 9, name: "राष्ट्रिय शिक्षा नीति, २०७६ (विद्यालय शिक्षा सम्बन्धी)" },
+      { no: 10, name: "इन्चोन घोषणा र दिगो विकास लक्ष्य कार्यढाँचा" },
+      { no: 11, name: "सङ्घीय स्वरूपमा शिक्षाको व्यवस्थापन, सञ्चालन" }
+    ];
+
+    // Populate dropdowns
+    const bulkSub = document.getElementById("bulkSubchapter");
+    const singleSub = document.getElementById("sSubchapter");
+    const filterSub = document.getElementById("filterSubchapter");
+    SUBTOPICS.forEach(s => {
+      const label = `${s.no}. ${s.name}`;
+      [bulkSub, singleSub, filterSub].forEach(sel => {
+        const opt = document.createElement("option");
+        opt.value = s.name;
+        opt.textContent = label;
+        sel.appendChild(opt);
+      });
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-bulk").classList.toggle("hidden", tab !== "bulk");
+        document.getElementById("tab-single").classList.toggle("hidden", tab !== "single");
+        document.getElementById("tab-view").classList.toggle("hidden", tab !== "view");
+        if (tab === "view") loadSavedQuestions();
+      });
+    });
+
+    function showStatus(elId, msg, type = "info") {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = `status show ${type}`;
+    }
+
+    function detectSubtopic(line) {
+      const cleaned = line.replace(/^[०-९0-9]+[\.\)]\s*/, "").trim();
+      for (const s of SUBTOPICS) {
+        if (cleaned === s.name || line.includes(s.name)) {
+          return s;
+        }
+      }
+      return null;
+    }
+
+    // Parse Bulk Text into structured MCQ objects
+    let parsedQuestions = [];
+
+    function parseBulkQuestions(rawText, chapterName, defaultSubName) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      const results = [];
+      let currentSub = SUBTOPICS.find(s => s.name === defaultSubName) || SUBTOPICS[0];
+      let currentQ = null;
+
+      const finishQ = () => {
+        if (currentQ && currentQ.question && currentQ.options.A && currentQ.options.B && currentQ.options.C && currentQ.options.D && currentQ.correctAnswer) {
+          results.push(currentQ);
+        }
+        currentQ = null;
+      };
+
+      for (const line of lines) {
+        // Ignore placeholder notes
+        if (line.startsWith("(") && line.endsWith(")")) continue;
+
+        // Check if line is a subtopic heading (no trailing '?')
+        if (!line.startsWith("-") && !line.includes("?")) {
+          const matchedSub = detectSubtopic(line);
+          if (matchedSub) {
+            finishQ();
+            currentSub = matchedSub;
+            continue;
+          }
+        }
+
+        // Option A-D
+        const optMatch = line.match(/^[-•*]?\s*([ABCD])\s*[\.\)]\s*(.+)$/i);
+        if (optMatch && currentQ) {
+          currentQ.options[optMatch[1].toUpperCase()] = optMatch[2].trim();
+          continue;
+        }
+
+        // Answer line: "- उत्तर: D" or "- उत्तर: D. धारा १८"
+        const ansMatch = line.match(/^[-•*]?\s*उत्तर\s*[:：]\s*([ABCD])(?:[\.\s]+(.*))?$/i);
+        if (ansMatch && currentQ) {
+          currentQ.correctAnswer = ansMatch[1].toUpperCase();
+          currentQ.answerText = currentQ.options[currentQ.correctAnswer] || (ansMatch[2] || "").trim();
+          finishQ();
+          continue;
+        }
+
+        // New question line starting with Nepali or English number
+        const qMatch = line.match(/^[०-९0-9]+[\.\)]\s*(.+)$/);
+        if (qMatch) {
+          finishQ();
+          let qText = qMatch[1].trim();
+          let sourceNote = "";
+          const srcMatch = qText.match(/\(([^)]*(?:सेट|TikTok|प्र\.)[^)]*)\)\s*$/i);
+          if (srcMatch) {
+            sourceNote = srcMatch[1].trim();
+            qText = qText.replace(srcMatch[0], "").trim();
+          }
+          currentQ = {
+            chapter: chapterName,
+            subchapterNumber: currentSub.no,
+            subchapter: currentSub.name,
+            question: qText,
+            source: sourceNote,
+            options: { A: "", B: "", C: "", D: "" },
+            correctAnswer: "",
+            answerText: ""
+          };
+        }
+      }
+      finishQ();
+      return results;
+    }
+
+    document.getElementById("btnParse").addEventListener("click", () => {
+      const raw = document.getElementById("bulkText").value;
+      const ch = document.getElementById("bulkChapter").value.trim();
+      const defSub = document.getElementById("bulkSubchapter").value;
+      parsedQuestions = parseBulkQuestions(raw, ch, defSub);
+
+      const container = document.getElementById("previewContainer");
+      container.innerHTML = "";
+
+      if (parsedQuestions.length === 0) {
+        document.getElementById("btnUploadBulk").disabled = true;
+        showStatus("bulkStatus", "कुनै प्रश्न फेला परेन। कृपया सही फर्म्याटमा पेस्ट गर्नुहोस्।", "err");
+        return;
+      }
+
+      document.getElementById("btnUploadBulk").disabled = false;
+      showStatus("bulkStatus", `जम्मा ${parsedQuestions.length} ओटा प्रश्न तयार छन्। तल जाँच गरेर 'Upload All to Database' क्लिक गर्नुहोस्।`, "info");
+
+      parsedQuestions.forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "preview-item";
+        div.innerHTML = `
+          <div>
+            <span class="badge">उपशीर्षक ${q.subchapterNumber}</span>
+            ${q.source ? `<span class="badge">${q.source}</span>` : ""}
+            <span class="badge ans">सही उत्तर: ${q.correctAnswer}</span>
+          </div>
+          <div style="font-weight:600; margin-top:4px;">${idx + 1}. ${q.question}</div>
+          <div class="opts">
+            <div>A. ${q.options.A}</div>
+            <div>B. ${q.options.B}</div>
+            <div>C. ${q.options.C}</div>
+            <div>D. ${q.options.D}</div>
+          </div>
+          <div class="small">${q.subchapter}</div>
+        `;
+        container.appendChild(div);
+      });
+    });
+
+    document.getElementById("btnUploadBulk").addEventListener("click", async () => {
+      if (parsedQuestions.length === 0) return;
+      const btn = document.getElementById("btnUploadBulk");
+      btn.disabled = true;
+      showStatus("bulkStatus", `अपलोड हुँदैछ (0/${parsedQuestions.length})...`, "info");
+
+      let uploaded = 0;
+      try {
+        for (const q of parsedQuestions) {
+          await addDoc(collection(db, COLLECTION_NAME), {
+            ...q,
+            createdAt: serverTimestamp()
+          });
+          uploaded++;
+          showStatus("bulkStatus", `अपलोड हुँदैछ (${uploaded}/${parsedQuestions.length})...`, "info");
+        }
+        showStatus("bulkStatus", `सफल भयो! जम्मा ${uploaded} ओटा प्रश्न Firebase मा सेभ भए।`, "ok");
+        document.getElementById("previewContainer").innerHTML = "";
+        parsedQuestions = [];
+      } catch (err) {
+        console.error(err);
+        showStatus("bulkStatus", `त्रुटि आयो: ${err.message} (Firestore Rules जाँच गर्नुहोस्)`, "err");
+        btn.disabled = false;
+      }
+    });
+
+    // Single Question Upload
+    document.getElementById("singleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const subName = document.getElementById("sSubchapter").value;
+      const subObj = SUBTOPICS.find(s => s.name === subName);
+      const ans = document.getElementById("correctAns").value;
+      const options = {
+        A: document.getElementById("optA").value.trim(),
+        B: document.getElementById("optB").value.trim(),
+        C: document.getElementById("optC").value.trim(),
+        D: document.getElementById("optD").value.trim()
+      };
+
+      const data = {
+        chapter: document.getElementById("sChapter").value.trim(),
+        subchapterNumber: subObj ? subObj.no : 1,
+        subchapter: subName,
+        question: document.getElementById("sQuestion").value.trim(),
+        options,
+        correctAnswer: ans,
+        answerText: options[ans],
+        source: document.getElementById("sourceNote").value.trim(),
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        await addDoc(collection(db, COLLECTION_NAME), data);
+        showStatus("singleStatus", "प्रश्न सफलतापूर्वक Firebase मा सेभ भयो!", "ok");
+        document.getElementById("singleForm").reset();
+        document.getElementById("sChapter").value = "३.१ नेपालको राष्ट्रिय शिक्षा प्रणाली";
+      } catch (err) {
+        console.error(err);
+        showStatus("singleStatus", `सेभ हुन सकेन: ${err.message}`, "err");
+      }
+    });
+
+    // View Saved Questions
+    async function loadSavedQuestions() {
+      const list = document.getElementById("savedList");
+      list.innerHTML = "";
+      showStatus("viewStatus", "लोड हुँदैछ...", "info");
+      const filterVal = document.getElementById("filterSubchapter").value;
+
+      try {
+        const colRef = collection(db, COLLECTION_NAME);
+        const q = filterVal === "ALL" ? colRef : query(colRef, where("subchapter", "==", filterVal));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          showStatus("viewStatus", "यस उपशीर्षकमा कुनै प्रश्न सेभ गरिएको छैन।", "info");
+          return;
+        }
+
+        showStatus("viewStatus", `जम्मा ${snap.size} ओटा प्रश्न भेटिए।`, "ok");
+        snap.forEach(docSnap => {
+          const d = docSnap.data();
+          const div = document.createElement("div");
+          div.className = "saved-item";
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span class="badge">उपशीर्षक ${d.subchapterNumber || "-"}</span>
+                ${d.source ? `<span class="badge">${d.source}</span>` : ""}
+                <span class="badge ans">उत्तर: ${d.correctAnswer}</span>
+              </div>
+              <button class="btn btn-danger" data-id="${docSnap.id}">Delete</button>
+            </div>
+            <div style="font-weight:600; margin-top:6px;">${d.question}</div>
+            <div class="opts">
+              <div>A. ${d.options?.A || ""}</div>
+              <div>B. ${d.options?.B || ""}</div>
+              <div>C. ${d.options?.C || ""}</div>
+              <div>D. ${d.options?.D || ""}</div>
+            </div>
+            <div class="small">${d.chapter} → ${d.subchapter}</div>
+          `;
+          div.querySelector(".btn-danger").addEventListener("click", async () => {
+            if (confirm("के यो प्रश्न हटाउने हो?")) {
+              await deleteDoc(doc(db, COLLECTION_NAME, docSnap.id));
+              loadSavedQuestions();
+            }
+          });
+          list.appendChild(div);
+        });
+      } catch (err) {
+        console.error(err);
+        showStatus("viewStatus", `लोड गर्न सकिएन: ${err.message}`, "err");
+      }
+    }
+
+    document.getElementById("btnRefresh").addEventListener("click", loadSavedQuestions);
+    document.getElementById("filterSubchapter").addEventListener("change", loadSavedQuestions);
+  </script>
+</body>
+</html>
