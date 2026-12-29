@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -12,6 +12,9 @@
       --accent-hover: #115e59;
       --danger: #dc2626;
       --danger-hover: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -340,8 +343,25 @@
       font-size: 0.9rem;
     }
 
+    .preview-item.duplicate-item {
+      border-color: var(--warn-border);
+      background: #fffdf5;
+    }
+
     .preview-item:last-child {
       margin-bottom: 0;
+    }
+
+    .duplicate-badge {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .item-top {
@@ -422,6 +442,13 @@
       background: var(--error-bg);
       color: var(--error-text);
       border: 1px solid #fecaca;
+    }
+
+    .status.warning {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
     }
 
     .hint {
@@ -518,7 +545,7 @@
     <!-- SECTION 1: UPLOAD WHOLE SET -->
     <div class="card">
       <div class="card-title">Upload Whole Set (.txt / .json)</div>
-      <div class="card-subtitle">Parse and batch-upload a new question set to Firestore.</div>
+      <div class="card-subtitle">Parse and batch-upload a new question set to Firestore. Duplicate questions across sets will be flagged automatically.</div>
 
       <form id="file-upload-form">
         <!-- Set Selector -->
@@ -719,6 +746,37 @@
       el.className = `status ${type}`;
     }
 
+    // Normalize question text for reliable duplicate comparison
+    function normalizeQuestion(text) {
+      return String(text || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    // Fetch all existing questions from Firestore and map normalized text -> array of set IDs
+    async function fetchExistingQuestionMap() {
+      const map = new Map();
+      const q = query(collection(db, "questions"), where("type", "==", "set"));
+      const snapshot = await getDocs(q);
+
+      snapshot.forEach(docSnap => {
+        const data = docSnap.data();
+        const key = normalizeQuestion(data.question);
+        if (!key) return;
+        const setId = data.targetId || "unknown set";
+        if (!map.has(key)) {
+          map.set(key, []);
+        }
+        const sets = map.get(key);
+        if (!sets.includes(setId)) {
+          sets.push(setId);
+        }
+      });
+
+      return map;
+    }
+
     // =========================================
     // SECTION 1: UPLOAD LOGIC
     // =========================================
@@ -738,6 +796,7 @@
     const uploadCountEl = document.getElementById("upload-count");
 
     let parsedQuestions = [];
+    let lastParsedResult = null;
     let uploadedCount = 0;
 
     function getTargetSetId() {
@@ -783,13 +842,31 @@
       statusBox.className = "status";
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         const content = e.target.result;
         const result = file.name.toLowerCase().endsWith(".json")
           ? parseJsonFile(content)
           : parseTextFile(content);
 
+        // Check existing database sets for repeated questions
+        if (result.valid.length > 0) {
+          showBoxStatus(statusBox, "Checking database for repeated questions...", "warning");
+          try {
+            const existingMap = await fetchExistingQuestionMap();
+            result.valid.forEach(item => {
+              const key = normalizeQuestion(item.question);
+              item.repeatedInSets = existingMap.get(key) || [];
+            });
+          } catch (err) {
+            console.error("Duplicate check failed:", err);
+            result.valid.forEach(item => {
+              item.repeatedInSets = [];
+            });
+          }
+        }
+
         parsedQuestions = result.valid;
+        lastParsedResult = result;
         renderPreview(result);
         uploadBtn.disabled = parsedQuestions.length === 0;
       };
@@ -820,7 +897,8 @@
               correctIndex: item.correctIndex,
               correctOption: OPTION_LABELS[item.correctIndex],
               correctAnswer: cleanOptions[item.correctIndex],
-              explanation: item.explanation ? String(item.explanation).trim() : ""
+              explanation: item.explanation ? String(item.explanation).trim() : "",
+              repeatedInSets: []
             });
           } else {
             errors.push(`JSON item #${i + 1} is invalid.`);
@@ -876,7 +954,8 @@
           correctIndex: -1,
           correctOption: "",
           correctAnswer: "",
-          explanation: ""
+          explanation: "",
+          repeatedInSets: []
         };
       }
 
@@ -906,26 +985,48 @@
         return;
       }
 
-      previewHeader.textContent = `Ready to upload ${parsed.valid.length} question${parsed.valid.length === 1 ? "" : "s"}`;
-      previewList.innerHTML = parsed.valid.map((q, idx) => `
-        <div class="preview-item">
-          <div class="preview-q">${idx + 1}. ${escapeHtml(q.question)}</div>
-          <ul class="preview-opts">
-            ${q.options.map((opt, oi) => `
-              <li class="${oi === q.correctIndex ? "correct" : ""}">
-                ${OPTION_LABELS[oi]}. ${escapeHtml(opt)} ${oi === q.correctIndex ? "✓" : ""}
-              </li>
-            `).join("")}
-          </ul>
-          <div class="preview-ans-detail">
-            सही उत्तर: ${q.correctOption} — ${escapeHtml(q.correctAnswer)}
+      const repeatedCount = parsed.valid.filter(q => q.repeatedInSets && q.repeatedInSets.length > 0).length;
+
+      previewHeader.innerHTML = `
+        <span>Ready to upload ${parsed.valid.length} question${parsed.valid.length === 1 ? "" : "s"}</span>
+        ${repeatedCount > 0 ? `<span class="duplicate-badge" style="margin-bottom:0;">⚠ ${repeatedCount} repeated in DB</span>` : ""}
+      `;
+
+      previewList.innerHTML = parsed.valid.map((q, idx) => {
+        const isRepeated = q.repeatedInSets && q.repeatedInSets.length > 0;
+        return `
+          <div class="preview-item ${isRepeated ? "duplicate-item" : ""}">
+            ${isRepeated ? `<div class="duplicate-badge">⚠ Repeated in set: ${escapeHtml(q.repeatedInSets.join(", "))}</div>` : ""}
+            <div class="preview-q">${idx + 1}. ${escapeHtml(q.question)}</div>
+            <ul class="preview-opts">
+              ${q.options.map((opt, oi) => `
+                <li class="${oi === q.correctIndex ? "correct" : ""}">
+                  ${OPTION_LABELS[oi]}. ${escapeHtml(opt)} ${oi === q.correctIndex ? "✓" : ""}
+                </li>
+              `).join("")}
+            </ul>
+            <div class="preview-ans-detail">
+              सही उत्तर: ${q.correctOption} — ${escapeHtml(q.correctAnswer)}
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       previewBox.classList.remove("hidden");
 
-      if (parsed.errors.length > 0) {
+      if (parsed.errors.length > 0 && repeatedCount > 0) {
+        showBoxStatus(
+          statusBox,
+          `Parsed ${parsed.valid.length} valid (${repeatedCount} repeated in another set), skipped ${parsed.errors.length}: ${parsed.errors[0]}`,
+          "warning"
+        );
+      } else if (repeatedCount > 0) {
+        showBoxStatus(
+          statusBox,
+          `Note: ${repeatedCount} question${repeatedCount === 1 ? " is" : "s are"} already in the database in another set. All questions are still shown below and can be uploaded.`,
+          "warning"
+        );
+      } else if (parsed.errors.length > 0) {
         showBoxStatus(statusBox, `Parsed ${parsed.valid.length} valid, skipped ${parsed.errors.length}: ${parsed.errors[0]}`, "error");
       } else {
         statusBox.className = "status";
@@ -938,6 +1039,7 @@
       previewBox.classList.add("hidden");
       statusBox.className = "status";
       parsedQuestions = [];
+      lastParsedResult = null;
       uploadBtn.disabled = true;
     });
 
@@ -993,6 +1095,7 @@
         fileBadge.classList.add("hidden");
         previewBox.classList.add("hidden");
         parsedQuestions = [];
+        lastParsedResult = null;
       } catch (err) {
         console.error(err);
         showBoxStatus(statusBox, `Upload failed: ${err.message}`, "error");
